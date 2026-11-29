@@ -14,6 +14,7 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
+import { index as materialsIndex } from '@/routes/materials';
 import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
@@ -34,7 +35,7 @@ const mainNavItems: NavItem[] = [
     },
     {
         title: 'Material',
-        href: '#',
+        href: materialsIndex(),
         icon: LibraryBig,
     },
     {

@@ -95,6 +95,12 @@
         ],
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
+        ],
+        "materials:demo": [
+            "@php artisan tinker --execute=\"App\\Models\\Material::factory()->count(20)->sequence(fn (\\$s) => ['title' => 'Demo Material ' . (\\$s->index + 1)])->create();\""
+        ],
+        "materials:clean": [
+            "@php artisan tinker --execute=\"App\\Models\\Material::where('title', 'like', 'Demo Material%')->delete();\""
         ]
     },
     "extra": {

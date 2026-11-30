@@ -1,5 +1,8 @@
+import { Link } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
+import { edit } from '@/routes/materials';
 import type { MaterialListItem } from '@/types';
+import { MaterialDeleteDialog } from './material-delete-dialog';
 import { MaterialStatusBadge } from './material-status-badge';
 
 export function MaterialTableRow({ material }: { material: MaterialListItem }) {
@@ -42,21 +45,14 @@ export function MaterialTableRow({ material }: { material: MaterialListItem }) {
                         View
                     </Button>
                     <Button
-                        type="button"
+                        asChild
                         variant="ghost"
                         size="sm"
                         className="text-muted-foreground hover:text-navy"
                     >
-                        Edit
+                        <Link href={edit.url(material.id)}>Edit</Link>
                     </Button>
-                    <Button
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                    >
-                        Delete
-                    </Button>
+                    <MaterialDeleteDialog material={material} />
                 </div>
             </td>
         </tr>

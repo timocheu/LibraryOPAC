@@ -1,78 +1,64 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
-import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { toast } from 'sonner';
 import { MaterialAuthorFields } from '@/components/materials/material-author-fields';
 import { MaterialBorrowableToggle } from '@/components/materials/material-borrowable-toggle';
-import { MaterialFileUpload } from '@/components/materials/material-file-upload';
 import { MaterialFormActions } from '@/components/materials/material-form-actions';
 import { MaterialFormField } from '@/components/materials/material-form-field';
 import { MaterialFormSection } from '@/components/materials/material-form-section';
+import { MaterialPictureUpload } from '@/components/materials/material-picture-upload';
 import {
     create as createMaterial,
     index as materialsIndex,
     store,
 } from '@/routes/materials';
-import type { MaterialFormData, MaterialFormOption } from '@/types';
+import type {
+    MaterialCreateProps,
+    MaterialFilterOption,
+    MaterialFormData,
+    MaterialFormOption,
+} from '@/types';
 
 const toOptions = (values: string[]): MaterialFormOption[] =>
     values.map((value) => ({ value, label: value }));
 
-const materialTypeOptions = toOptions([
-    'Book',
-    'Course Material',
-    'Audio Visual Collection',
-    'Journal',
-    'E-Journal',
-    'E-Resource',
-    'Thesis',
-    'Periodicals',
-]);
+const lookupOptions = (lookups: MaterialFilterOption[]): MaterialFormOption[] =>
+    lookups.map((lookup) => ({
+        value: String(lookup.id),
+        label: lookup.name,
+    }));
 
 const authorTypeOptions = toOptions(['Personal', 'Corporate']);
 
-const locationOptions = toOptions([
-    'Main Library',
-    'Reserve Section',
-    'Archives',
-    'Periodicals Section',
-]);
-
-const statusOptions = toOptions([
-    'Available',
-    'Borrowed',
-    'Reserved',
-    'Damaged',
-    'Lost',
-    'Reference',
-]);
-
-export default function CreateMaterial() {
-    const [fileInputKey, setFileInputKey] = useState(0);
+export default function CreateMaterial({
+    types,
+    categories,
+    locations,
+    statuses,
+}: MaterialCreateProps) {
     const { data, setData, post, processing, errors, reset } =
         useForm<MaterialFormData>({
-            material_type: '',
-            category: '',
+            material_type_id: '',
+            category_id: '',
             title: '',
             description: '',
             authors: [{ type: '', name: '' }],
             editor: '',
             edition: '',
-            year: '',
-            publisher: '',
-            place: '',
+            year_published: '',
+            publishing_company: '',
+            place_of_publication: '',
             series: '',
             subject: '',
             isbn: '',
-            program: '',
-            pages: '',
-            file: null,
-            accession: '',
-            call_number: '',
-            location: '',
-            shelf_number: '',
-            status: '',
+            page_count: '',
+            picture: null,
+            accession_no: '',
+            call_no: '',
+            location_id: '',
+            shelf_no: '',
+            status_id: '',
             is_borrowable: true,
         });
 
@@ -82,13 +68,11 @@ export default function CreateMaterial() {
         post(store.url(), {
             forceFormData: true,
             preserveScroll: true,
-            onSuccess: () => toast.success('Material saved successfully'),
         });
     }
 
     function resetForm() {
         reset();
-        setFileInputKey((key) => key + 1);
         toast('Changes cleared');
     }
 
@@ -118,24 +102,25 @@ export default function CreateMaterial() {
                                     label="Material Type"
                                     placeholder="Select material type"
                                     required
-                                    name="material_type"
-                                    value={data.material_type}
+                                    name="material_type_id"
+                                    value={data.material_type_id}
                                     onChange={(value) =>
-                                        setData('material_type', value)
+                                        setData('material_type_id', value)
                                     }
-                                    options={materialTypeOptions}
-                                    error={errors.material_type}
+                                    options={lookupOptions(types)}
+                                    error={errors.material_type_id}
                                 />
                                 <MaterialFormField
                                     label="Category"
-                                    placeholder="e.g. College, Journal, Reference"
+                                    placeholder="Select category"
                                     required
-                                    name="category"
-                                    value={data.category}
+                                    name="category_id"
+                                    value={data.category_id}
                                     onChange={(value) =>
-                                        setData('category', value)
+                                        setData('category_id', value)
                                     }
-                                    error={errors.category}
+                                    options={lookupOptions(categories)}
+                                    error={errors.category_id}
                                 />
                             </div>
                         </MaterialFormSection>
@@ -202,30 +187,32 @@ export default function CreateMaterial() {
                                     label="Publication year"
                                     type="number"
                                     placeholder="2026"
-                                    name="year"
-                                    value={data.year}
-                                    onChange={(value) => setData('year', value)}
-                                    error={errors.year}
+                                    name="year_published"
+                                    value={data.year_published}
+                                    onChange={(value) =>
+                                        setData('year_published', value)
+                                    }
+                                    error={errors.year_published}
                                 />
                                 <MaterialFormField
                                     label="Publication company"
                                     placeholder="Publisher name"
-                                    name="publisher"
-                                    value={data.publisher}
+                                    name="publishing_company"
+                                    value={data.publishing_company}
                                     onChange={(value) =>
-                                        setData('publisher', value)
+                                        setData('publishing_company', value)
                                     }
-                                    error={errors.publisher}
+                                    error={errors.publishing_company}
                                 />
                                 <MaterialFormField
                                     label="Place of publication"
                                     placeholder="e.g. Cebu City"
-                                    name="place"
-                                    value={data.place}
+                                    name="place_of_publication"
+                                    value={data.place_of_publication}
                                     onChange={(value) =>
-                                        setData('place', value)
+                                        setData('place_of_publication', value)
                                     }
-                                    error={errors.place}
+                                    error={errors.place_of_publication}
                                 />
                                 <MaterialFormField
                                     label="Series"
@@ -257,30 +244,22 @@ export default function CreateMaterial() {
                                     error={errors.isbn}
                                 />
                                 <MaterialFormField
-                                    label="Program"
-                                    placeholder="e.g. BS Computer Science"
-                                    name="program"
-                                    value={data.program}
-                                    onChange={(value) =>
-                                        setData('program', value)
-                                    }
-                                    error={errors.program}
-                                />
-                                <MaterialFormField
                                     label="Number of Pages"
                                     placeholder="0"
                                     type="number"
-                                    name="pages"
-                                    value={data.pages}
+                                    name="page_count"
+                                    value={data.page_count}
                                     onChange={(value) =>
-                                        setData('pages', value)
+                                        setData('page_count', value)
                                     }
-                                    error={errors.pages}
+                                    error={errors.page_count}
                                 />
-                                <MaterialFileUpload
-                                    key={fileInputKey}
-                                    onChange={(file) => setData('file', file)}
-                                    error={errors.file}
+                                <MaterialPictureUpload
+                                    className="ils-wide"
+                                    onChange={(file) =>
+                                        setData('picture', file)
+                                    }
+                                    error={errors.picture}
                                 />
                             </div>
                         </MaterialFormSection>
@@ -295,58 +274,57 @@ export default function CreateMaterial() {
                                     label="Accession number"
                                     placeholder="MOH-2026-0001"
                                     required
-                                    name="accession"
-                                    value={data.accession}
+                                    name="accession_no"
+                                    value={data.accession_no}
                                     onChange={(value) =>
-                                        setData('accession', value)
+                                        setData('accession_no', value)
                                     }
-                                    error={errors.accession}
+                                    error={errors.accession_no}
                                 />
                                 <MaterialFormField
                                     label="Call number"
                                     placeholder="e.g. TX652 .R49 2026"
                                     required
-                                    name="call_number"
-                                    value={data.call_number}
+                                    name="call_no"
+                                    value={data.call_no}
                                     onChange={(value) =>
-                                        setData('call_number', value)
+                                        setData('call_no', value)
                                     }
-                                    error={errors.call_number}
+                                    error={errors.call_no}
                                 />
                                 <MaterialFormField
                                     label="Location"
                                     placeholder="Select location"
                                     required
-                                    name="location"
-                                    value={data.location}
+                                    name="location_id"
+                                    value={data.location_id}
                                     onChange={(value) =>
-                                        setData('location', value)
+                                        setData('location_id', value)
                                     }
-                                    options={locationOptions}
-                                    error={errors.location}
+                                    options={lookupOptions(locations)}
+                                    error={errors.location_id}
                                 />
                                 <MaterialFormField
                                     label="Shelf number"
                                     placeholder="e.g. C-04"
-                                    required
-                                    name="shelf_number"
-                                    value={data.shelf_number}
+                                    name="shelf_no"
+                                    value={data.shelf_no}
                                     onChange={(value) =>
-                                        setData('shelf_number', value)
+                                        setData('shelf_no', value)
                                     }
-                                    error={errors.shelf_number}
+                                    error={errors.shelf_no}
                                 />
                                 <MaterialFormField
                                     label="Status"
                                     placeholder="Select status"
                                     required
-                                    name="status"
-                                    value={data.status}
+                                    name="status_id"
+                                    value={data.status_id}
                                     onChange={(value) =>
-                                        setData('status', value)
+                                        setData('status_id', value)
                                     }
-                                    options={statusOptions}
-                                    error={errors.status}
+                                    options={lookupOptions(statuses)}
+                                    error={errors.status_id}
                                 />
                             </div>
                             <MaterialBorrowableToggle

@@ -1,7 +1,7 @@
-import { router } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import type { PaginatedMaterials, PaginationLink } from '@/types';
+import type { PaginatedMaterials } from '@/types';
 
 type PageItem = {
     key: string;
@@ -10,14 +10,30 @@ type PageItem = {
     active: boolean;
 };
 
-function buildPageItems(materials: PaginatedMaterials): PageItem[] {
-    const links = materials.links.filter((link) => /^\d+$/.test(link.label));
+/**
+ * Keep pagination requests on the current origin so Inertia always handles
+ * them as client-side visits, even if APP_URL differs from the browser host.
+ */
+function pageUrl(url: string | null): string | null {
+    if (!url) {
+        return null;
+    }
 
-    if (links.length <= 7) {
-        return links.map((link) => ({
+    const parsed = new URL(url, 'http://localhost');
+
+    return `${parsed.pathname}${parsed.search}`;
+}
+
+function buildPageItems(materials: PaginatedMaterials): PageItem[] {
+    const pageLinks = materials.links.filter((link) =>
+        /^\d+$/.test(link.label),
+    );
+
+    if (materials.last_page <= 7) {
+        return pageLinks.map((link) => ({
             key: link.label,
             label: link.label,
-            url: link.url,
+            url: pageUrl(link.url),
             active: link.active,
         }));
     }
@@ -46,13 +62,13 @@ function buildPageItems(materials: PaginatedMaterials): PageItem[] {
             });
         }
 
-        const link = links.find((item) => item.label === String(page));
+        const link = pageLinks.find((item) => item.label === String(page));
 
         if (link) {
             items.push({
                 key: link.label,
                 label: link.label,
-                url: link.url,
+                url: pageUrl(link.url),
                 active: link.active,
             });
         }
@@ -61,29 +77,15 @@ function buildPageItems(materials: PaginatedMaterials): PageItem[] {
     return items;
 }
 
-function goToPage(url: string | null) {
-    if (!url) {
-        return;
-    }
-
-    router.get(url, {}, { preserveState: true, preserveScroll: true });
-}
-
-function previousLink(materials: PaginatedMaterials): PaginationLink | null {
-    return materials.links[0] ?? null;
-}
-
-function nextLink(materials: PaginatedMaterials): PaginationLink | null {
-    return materials.links[materials.links.length - 1] ?? null;
-}
-
 export function MaterialsPagination({
     materials,
 }: {
     materials: PaginatedMaterials;
 }) {
-    const previous = previousLink(materials);
-    const next = nextLink(materials);
+    const previousUrl = pageUrl(materials.links[0]?.url ?? null);
+    const nextUrl = pageUrl(
+        materials.links[materials.links.length - 1]?.url ?? null,
+    );
     const pageItems = buildPageItems(materials);
 
     return (
@@ -106,31 +108,42 @@ export function MaterialsPagination({
 
             <div className="flex items-center gap-1.5">
                 <Button
-                    type="button"
+                    asChild={Boolean(previousUrl)}
+                    type={previousUrl ? undefined : 'button'}
                     variant="outline"
                     size="sm"
-                    disabled={!previous?.url}
-                    onClick={() => goToPage(previous?.url ?? null)}
+                    disabled={!previousUrl}
                 >
-                    Previous
+                    {previousUrl ? (
+                        <Link href={previousUrl} preserveScroll preserveState>
+                            Previous
+                        </Link>
+                    ) : (
+                        'Previous'
+                    )}
                 </Button>
 
                 {pageItems.map((item) =>
                     item.url ? (
                         <Button
                             key={item.key}
-                            type="button"
+                            asChild
                             variant="outline"
                             size="sm"
-                            aria-current={item.active ? 'page' : undefined}
-                            onClick={() => goToPage(item.url)}
                             className={cn(
                                 'min-w-8 px-2',
                                 item.active &&
                                     'border-navy bg-navy text-white hover:bg-navy-dark hover:text-white',
                             )}
                         >
-                            {item.label}
+                            <Link
+                                href={item.url}
+                                preserveScroll
+                                preserveState
+                                aria-current={item.active ? 'page' : undefined}
+                            >
+                                {item.label}
+                            </Link>
                         </Button>
                     ) : (
                         <span
@@ -143,13 +156,19 @@ export function MaterialsPagination({
                 )}
 
                 <Button
-                    type="button"
+                    asChild={Boolean(nextUrl)}
+                    type={nextUrl ? undefined : 'button'}
                     variant="outline"
                     size="sm"
-                    disabled={!next?.url}
-                    onClick={() => goToPage(next?.url ?? null)}
+                    disabled={!nextUrl}
                 >
-                    Next
+                    {nextUrl ? (
+                        <Link href={nextUrl} preserveScroll preserveState>
+                            Next
+                        </Link>
+                    ) : (
+                        'Next'
+                    )}
                 </Button>
             </div>
         </div>

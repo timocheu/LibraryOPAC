@@ -15,7 +15,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call(MaterialLookupSeeder::class);
+        $this->call(MaterialSeeder::class);
 
         // User::factory(10)->create();
 

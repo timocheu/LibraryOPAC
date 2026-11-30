@@ -12,10 +12,11 @@ use Illuminate\Support\Carbon;
 /**
  * @property int $id
  * @property string $name
+ * @property string $type
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['name'])]
+#[Fillable(['name', 'type'])]
 class Author extends Model
 {
     /** @use HasFactory<AuthorFactory> */

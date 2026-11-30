@@ -25,28 +25,73 @@ export type MaterialAuthorEntry = {
 };
 
 export type MaterialFormData = {
-    material_type: string;
-    category: string;
+    material_type_id: string;
+    category_id: string;
     title: string;
     description: string;
     authors: MaterialAuthorEntry[];
     editor: string;
     edition: string;
-    year: string;
-    publisher: string;
-    place: string;
+    year_published: string;
+    publishing_company: string;
+    place_of_publication: string;
     series: string;
     subject: string;
     isbn: string;
-    program: string;
-    pages: string;
-    file: File | null;
-    accession: string;
-    call_number: string;
-    location: string;
-    shelf_number: string;
-    status: string;
+    page_count: string;
+    picture: File | null;
+    accession_no: string;
+    call_no: string;
+    location_id: string;
+    shelf_no: string;
+    status_id: string;
     is_borrowable: boolean;
+};
+
+export type MaterialCreateProps = {
+    types: MaterialFilterOption[];
+    categories: MaterialFilterOption[];
+    locations: MaterialFilterOption[];
+    statuses: MaterialFilterOption[];
+};
+
+export type MaterialEditAuthor = {
+    type: string;
+    name: string;
+};
+
+export type MaterialEditCopy = {
+    id: number;
+    accession_no: string;
+    call_no: string;
+    location_id: number;
+    shelf_no: string | null;
+    status_id: number;
+    is_borrowable: boolean;
+};
+
+export type MaterialEditData = {
+    id: number;
+    material_type_id: number;
+    category_id: number;
+    title: string;
+    description: string | null;
+    authors: MaterialEditAuthor[];
+    editor: string | null;
+    edition: string | null;
+    year_published: number | null;
+    publishing_company: string | null;
+    place_of_publication: string | null;
+    series: string | null;
+    subject: string | null;
+    isbn: string | null;
+    page_count: number | null;
+    picture_url: string | null;
+    copy: MaterialEditCopy | null;
+};
+
+export type MaterialEditProps = MaterialCreateProps & {
+    material: MaterialEditData;
 };
 
 export type MaterialFilters = {

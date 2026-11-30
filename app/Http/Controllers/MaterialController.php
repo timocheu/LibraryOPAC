@@ -112,9 +112,66 @@ class MaterialController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Material $material): Response
     {
-        //
+        $material->load([
+            'materialType',
+            'category',
+            'educationalLevels',
+            'authors',
+            'copies' => fn (HasMany $query) => $query
+                ->with(['location', 'status'])
+                ->orderBy('id'),
+        ]);
+
+        $authorRoleId = AuthorType::where('name', 'Author')->value('id');
+        $editorRoleId = AuthorType::where('name', 'Editor')->value('id');
+
+        $authors = $material->authors
+            ->filter(fn (Author $author): bool => $author->pivot->author_type_id === $authorRoleId)
+            ->pluck('name')
+            ->values()
+            ->all();
+
+        $editor = $material->authors
+            ->first(fn (Author $author): bool => $author->pivot->author_type_id === $editorRoleId)
+            ?->name;
+
+        return Inertia::render('materials/show', [
+            'material' => [
+                'id' => $material->id,
+                'title' => $material->title,
+                'description' => $material->description,
+                'subject' => $material->subject,
+                'type' => $material->materialType?->name,
+                'category' => $material->category?->name,
+                'authors' => $authors,
+                'editor' => $editor,
+                'edition' => $material->edition,
+                'year_published' => $material->year_published,
+                'publishing_company' => $material->publishing_company,
+                'place_of_publication' => $material->place_of_publication,
+                'series' => $material->series,
+                'isbn' => $material->isbn,
+                'page_count' => $material->page_count,
+                'picture_url' => $material->file_path
+                    ? Storage::disk('public')->url($material->file_path)
+                    : null,
+                'programs' => $material->educationalLevels->pluck('name')->values()->all(),
+                'copies' => $material->copies
+                    ->map(fn ($copy): array => [
+                        'id' => $copy->id,
+                        'accession_no' => $copy->accession_no,
+                        'call_no' => $copy->call_no,
+                        'location' => $copy->location?->name,
+                        'shelf_no' => $copy->shelf_no,
+                        'status' => $copy->status?->name,
+                        'is_borrowable' => $copy->is_borrowable,
+                    ])
+                    ->values()
+                    ->all(),
+            ],
+        ]);
     }
 
     /**

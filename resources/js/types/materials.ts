@@ -94,6 +94,41 @@ export type MaterialEditProps = MaterialCreateProps & {
     material: MaterialEditData;
 };
 
+export type MaterialShowCopy = {
+    id: number;
+    accession_no: string;
+    call_no: string;
+    location: string | null;
+    shelf_no: string | null;
+    status: string | null;
+    is_borrowable: boolean;
+};
+
+export type MaterialShowData = {
+    id: number;
+    title: string;
+    description: string | null;
+    subject: string | null;
+    type: string | null;
+    category: string | null;
+    authors: string[];
+    editor: string | null;
+    edition: string | null;
+    year_published: number | null;
+    publishing_company: string | null;
+    place_of_publication: string | null;
+    series: string | null;
+    isbn: string | null;
+    page_count: number | null;
+    picture_url: string | null;
+    programs: string[];
+    copies: MaterialShowCopy[];
+};
+
+export type MaterialShowProps = {
+    material: MaterialShowData;
+};
+
 export type MaterialFilters = {
     search: string;
     type: number | null;

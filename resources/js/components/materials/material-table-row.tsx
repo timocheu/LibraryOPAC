@@ -1,6 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
-import { edit } from '@/routes/materials';
+import { edit, show } from '@/routes/materials';
 import type { MaterialListItem } from '@/types';
 import { MaterialDeleteDialog } from './material-delete-dialog';
 import { MaterialStatusBadge } from './material-status-badge';
@@ -37,12 +37,13 @@ export function MaterialTableRow({ material }: { material: MaterialListItem }) {
             <td className="px-5 py-4">
                 <div className="flex items-center justify-end gap-1">
                     <Button
+                        asChild
                         type="button"
                         variant="ghost"
                         size="sm"
                         className="text-muted-foreground hover:text-navy"
                     >
-                        View
+                        <Link href={show.url(material.id)}>View</Link>
                     </Button>
                     <Button
                         asChild

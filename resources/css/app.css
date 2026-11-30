@@ -170,3 +170,686 @@
         @apply bg-background text-foreground;
     }
 }
+
+/* ==========================================================================
+   ILS Create Material Page Styles
+   ========================================================================== */
+
+.ils-app-shell {
+  --ils-primary: #09254b;
+  --ils-accent: #ffab20;
+  --ils-accent-hover: #f8a00b;
+  --ils-bg: #efefef;
+  --ils-surface: #ffffff;
+  --ils-input-bg: rgb(217 217 217 / 64%);
+  --ils-search-bg: #f3f3f3;
+  --ils-border: #8c8585;
+  --ils-border-light: #bebebe;
+  --ils-border-topbar: #9b9b9b;
+  --ils-border-borrow: #584c4c;
+  --ils-text-muted: #374151;
+  --ils-text-subtle: #6e6e6e;
+  --ils-toggle-off: #c9c9c9;
+
+  min-height: 100dvh;
+  color: var(--ils-primary);
+  background: var(--ils-bg);
+  font-family: var(--font-inter);
+}
+
+.ils-app-shell button,
+.ils-app-shell input,
+.ils-app-shell select,
+.ils-app-shell textarea {
+  font: inherit;
+}
+
+.ils-app-shell button {
+  cursor: pointer;
+}
+
+.ils-sidebar {
+  position: fixed;
+  z-index: 30;
+  inset: 0 auto 0 0;
+  width: 232px;
+  padding: 24px 12px;
+  color: var(--ils-surface);
+  background: var(--ils-primary);
+}
+
+.ils-brand-logo {
+  width: 50px;
+  height: 50px;
+  margin: 0 0 26px 1px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ils-sidebar nav {
+  display: grid;
+  gap: 4px;
+}
+
+.ils-sidebar nav button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  gap: 13px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ils-surface);
+  font-weight: 500;
+  font-size: 12px;
+  text-align: left;
+  transition: 160ms ease;
+}
+
+.ils-sidebar nav button:hover {
+  background: rgb(255 255 255 / 10%);
+}
+
+.ils-sidebar nav button.active {
+  color: var(--ils-primary);
+  background: var(--ils-accent);
+  font-weight: 600;
+}
+
+.ils-sidebar nav img {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.ils-page {
+  min-width: 0;
+}
+
+.ils-topbar {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 82px;
+  padding: 0 32px 0 24px;
+  border-bottom: 1px solid var(--ils-border-topbar);
+  background: var(--ils-surface);
+}
+
+.ils-menu-button {
+  width: 28px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.ils-menu-button img {
+  width: 24px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.ils-brand-copy {
+  display: flex;
+  flex-direction: column;
+  margin-left: 16px;
+  line-height: 1.1;
+}
+
+.ils-brand-copy span {
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.ils-brand-copy strong {
+  margin-top: 4px;
+  font-weight: 700;
+  font-size: 21px;
+}
+
+.ils-library-search {
+  display: flex;
+  align-items: center;
+  width: min(292px, 24vw);
+  height: 36px;
+  margin-left: auto;
+  padding: 0 14px;
+  gap: 9px;
+  border-radius: 6px;
+  background: var(--ils-search-bg);
+}
+
+.ils-library-search img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.ils-library-search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  color: var(--ils-primary);
+  background: transparent;
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.ils-messages {
+  width: 22px;
+  height: 22px;
+  margin-left: 82px;
+  object-fit: contain;
+}
+
+.ils-admin-divider {
+  width: 1px;
+  height: 43px;
+  margin: 0 18px;
+}
+
+.ils-admin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.ils-admin strong {
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.ils-admin span {
+  color: var(--ils-text-subtle);
+  font-size: 9px;
+}
+
+.ils-main {
+  width: min(100%, 1400px);
+  margin: 0 auto;
+  padding: 30px 38px 56px;
+}
+
+.ils-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 2px;
+  padding: 0;
+  border: 0;
+  color: var(--ils-primary);
+  background: transparent;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.ils-back-link:hover {
+  text-decoration: underline;
+}
+
+.ils-back-link img {
+  width: 13px;
+  height: 13px;
+  object-fit: contain;
+}
+
+.ils-main h1 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 1.15;
+}
+
+.ils-intro {
+  margin: 2px 0 34px;
+  color: var(--ils-text-muted);
+  font-size: 12px;
+}
+
+.ils-search-feedback {
+  margin: -24px 0 16px;
+  color: var(--ils-text-subtle);
+  font-size: 12px;
+}
+
+.ils-form {
+  display: grid;
+  gap: 44px;
+}
+
+.ils-form-card {
+  padding: 28px 56px 38px;
+  border: 1px solid var(--ils-border);
+  border-radius: 7px;
+  background: var(--ils-surface);
+}
+
+.ils-section-header {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  min-height: 52px;
+}
+
+.ils-step {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  margin-right: 19px;
+}
+
+.ils-step img {
+  position: absolute;
+  inset: 0;
+  width: 32px;
+  height: 32px;
+}
+
+.ils-step strong {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ils-surface);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.ils-section-heading {
+  position: relative;
+  z-index: 1;
+  padding-right: 14px;
+  background: var(--ils-surface);
+}
+
+.ils-section-heading h2 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.15;
+}
+
+.ils-section-heading p {
+  margin: 2px 0 0;
+  color: var(--ils-text-muted);
+  font-size: 9px;
+}
+
+.ils-section-rule {
+  position: absolute;
+  z-index: 0;
+  top: 24px;
+  left: 45px;
+  width: calc(100% - 45px);
+  height: 1px;
+}
+
+.ils-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 360px));
+  column-gap: 55px;
+  row-gap: 16px;
+  margin: 16px 0 0 42px;
+}
+
+.ils-classification-grid {
+  margin-top: 8px;
+}
+
+.ils-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ils-field > span {
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.ils-field-error {
+  color: #dc2626;
+  font-size: 11px;
+}
+
+.ils-field input,
+.ils-field select,
+.ils-field textarea {
+  width: 100%;
+  height: 37px;
+  padding: 0 12px;
+  border: 1px solid var(--ils-border-light);
+  border-radius: 6px;
+  outline: none;
+  color: var(--ils-primary);
+  background: var(--ils-input-bg);
+  font-weight: 400;
+  font-size: 11px;
+  transition: 140ms ease;
+}
+
+.ils-field input:focus,
+.ils-field select:focus,
+.ils-field textarea:focus {
+  border-color: var(--ils-primary);
+  box-shadow: 0 0 0 2px rgb(9 37 75 / 12%);
+}
+
+.ils-field input::placeholder,
+.ils-field textarea::placeholder,
+.ils-field select:invalid {
+  color: var(--ils-text-subtle);
+  opacity: 1;
+}
+
+.ils-field select {
+  appearance: none;
+  background-image: url("#");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 18px 18px;
+}
+
+.ils-field textarea {
+  height: 80px;
+  padding-top: 12px;
+  resize: vertical;
+}
+
+.ils-wide {
+  grid-column: 1 / -1;
+  max-width: 648px;
+}
+
+.ils-details-grid {
+  margin-top: 9px;
+  row-gap: 14px;
+}
+
+.ils-status-grid {
+  margin-top: 8px;
+}
+
+.ils-file-button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 37px;
+  padding: 0 12px;
+  gap: 10px;
+  overflow: hidden;
+  border: 1px dashed var(--ils-primary);
+  border-radius: 6px;
+  color: var(--ils-primary);
+  background: var(--ils-surface);
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.ils-file-button:hover {
+  background: #f7f9fb;
+}
+
+.ils-file-button img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.ils-file-button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ils-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+}
+
+.ils-borrow-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100%, 775px);
+  min-height: 58px;
+  margin: 26px 0 5px 42px;
+  padding: 9px 20px;
+  border: 1px solid var(--ils-border-borrow);
+  border-radius: 4px;
+}
+
+.ils-borrow-row > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.ils-borrow-row strong {
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.ils-borrow-row span {
+  margin-top: 2px;
+  color: var(--ils-text-muted);
+  font-size: 8px;
+}
+
+.ils-toggle {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ils-toggle-off);
+}
+
+.ils-toggle img {
+  position: absolute;
+  inset: -8px;
+  width: 54px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.ils-toggle i {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ils-surface);
+}
+
+.ils-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 44px;
+  margin-top: -18px;
+  padding-right: 12px;
+}
+
+.ils-cancel {
+  border: 0;
+  color: var(--ils-primary);
+  background: transparent;
+  font-weight: 600;
+  font-size: 21px;
+}
+
+.ils-cancel:hover {
+  text-decoration: underline;
+}
+
+.ils-save {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 205px;
+  height: 52px;
+  padding: 0 20px;
+  gap: 8px;
+  border: 0;
+  border-radius: 7px;
+  color: var(--ils-primary);
+  background: var(--ils-accent);
+  font-weight: 600;
+  font-size: 20px;
+  transition: 150ms ease;
+}
+
+.ils-save:hover:not(:disabled) {
+  background: var(--ils-accent-hover);
+  transform: translateY(-1px);
+}
+
+.ils-save:disabled,
+.ils-cancel:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ils-save img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
+.ils-toast {
+  position: fixed;
+  z-index: 50;
+  right: 28px;
+  bottom: 28px;
+  padding: 14px 20px;
+  border-radius: 7px;
+  color: var(--ils-surface);
+  background: var(--ils-primary);
+  box-shadow: 0 10px 35px rgb(9 37 75 / 25%);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.ils-mobile-close,
+.ils-scrim {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .ils-sidebar {
+    width: 230px;
+    transform: translateX(-100%);
+    transition: transform 180ms ease;
+  }
+
+  .ils-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .ils-page {
+    margin-left: 0;
+  }
+
+  .ils-mobile-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    display: block;
+    border: 0;
+    color: var(--ils-surface);
+    background: transparent;
+    font-size: 28px;
+  }
+
+  .ils-scrim {
+    position: fixed;
+    z-index: 25;
+    inset: 0;
+    display: block;
+    border: 0;
+    background: rgb(0 0 0 / 38%);
+  }
+
+  .ils-messages {
+    margin-left: 22px;
+  }
+}
+
+@media (max-width: 680px) {
+  .ils-topbar {
+    height: 70px;
+    padding: 0 16px;
+  }
+
+  .ils-brand-copy span {
+    display: none;
+  }
+
+  .ils-brand-copy strong {
+    font-size: 16px;
+  }
+
+  .ils-library-search,
+  .ils-messages,
+  .ils-admin-divider,
+  .ils-admin {
+    display: none;
+  }
+
+  .ils-main {
+    padding: 24px 16px 42px;
+  }
+
+  .ils-form {
+    gap: 24px;
+  }
+
+  .ils-form-card {
+    padding: 22px 16px 26px;
+  }
+
+  .ils-form-grid {
+    grid-template-columns: 1fr;
+    margin-left: 0;
+  }
+
+  .ils-wide {
+    grid-column: auto;
+    max-width: none;
+  }
+
+  .ils-borrow-row {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .ils-actions {
+    gap: 18px;
+    padding: 0;
+  }
+
+  .ils-cancel,
+  .ils-save {
+    font-size: 15px;
+  }
+
+  .ils-save {
+    min-width: 164px;
+  }
+}

@@ -1,7 +1,15 @@
-export default function Index() {
+import { Link } from '@inertiajs/react';
+import { create } from '@/routes/materials';
+
+export default function MaterialsIndex() {
     return (
         <div>
-            <h1>Materials</h1>
+            <Link
+                href={create()}
+                className="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+            >
+                Add New Material
+            </Link>
         </div>
     );
 }

@@ -14,24 +14,24 @@ export function HeroSection() {
             />
 
             {/* Blue Transparent Overlay */}
-            <div className="absolute inset-0 bg-[#0b2038]/75" />
+            <div className="absolute inset-0 bg-navy/75" />
 
             {/* Hero Content Overlay */}
             <div className="relative z-10 mx-auto w-full max-w-7xl px-6 lg:px-8">
                 <div className="max-w-2xl">
                     {/* Sub-header */}
-                    <p className="mb-3 text-[10px] font-semibold tracking-widest text-[#f59e0b] uppercase sm:text-xs">
+                    <p className="mb-3 text-[10px] font-semibold tracking-widest text-brand-amber uppercase sm:text-xs">
                         Mary Our Help Library
                     </p>
 
                     {/* Main Headline */}
                     <h1 className="mb-4 text-4xl leading-tight font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
                         Discover. Learn. <br />
-                        <span className="text-[#f59e0b]">Inspire.</span>
+                        <span className="text-brand-amber">Inspire.</span>
                     </h1>
 
                     {/* Description */}
-                    <p className="mb-8 max-w-lg text-xs leading-relaxed text-slate-200 sm:text-sm">
+                    <p className="mb-8 max-w-lg text-xs leading-relaxed text-white/80 sm:text-sm">
                         Search the Mary Our Help collection — print, digital and
                         audio-visual materials curated for every
                         technical-vocational and general education program.
@@ -40,7 +40,7 @@ export function HeroSection() {
                     {/* Pill-shaped Search Bar Group */}
                     <div className="flex max-w-xl flex-col gap-3 sm:flex-row">
                         <div className="relative flex-1">
-                            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-muted-foreground">
                                 <svg
                                     className="h-4 w-4"
                                     fill="none"
@@ -60,10 +60,10 @@ export function HeroSection() {
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 placeholder="Title, author, category, ISBN or call number..."
-                                className="w-full rounded-full bg-white py-3.5 pr-16 pl-11 text-xs text-slate-800 placeholder-slate-400 shadow-lg focus:ring-2 focus:ring-[#f59e0b] focus:outline-none sm:text-sm"
+                                className="w-full rounded-full bg-card py-3.5 pr-16 pl-11 text-xs text-navy placeholder:text-subtle shadow-lg focus:ring-2 focus:ring-brand-amber focus:outline-none sm:text-sm"
                             />
                             <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center">
-                                <kbd className="hidden rounded border border-slate-200 bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 sm:inline-block">
+                                <kbd className="hidden rounded border border-border bg-secondary px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground sm:inline-block">
                                     Ctrl + K
                                 </kbd>
                             </span>

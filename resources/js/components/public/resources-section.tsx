@@ -30,7 +30,7 @@ const resources = [
 
 export function ResourcesSection() {
     return (
-        <section className="bg-white px-6 py-20 lg:px-8">
+        <section className="bg-card px-6 py-20 lg:px-8">
             <div className="mx-auto max-w-7xl">
 
 
@@ -47,17 +47,17 @@ export function ResourcesSection() {
                     {resources.map((resource) => (
                         <div
                             key={resource.title}
-                            className="rounded-4xl border border-gray-100 bg-white p-6 shadow-[0_2px_12px_rgba(0,0,0,0.03)] transition-shadow hover:shadow-md"
+                            className="rounded-4xl border border-border bg-card p-6 shadow-[0_2px_12px_rgba(0,0,0,0.03)] transition-shadow hover:shadow-md"
                         >
                             <div className="mb-4 flex h-9 w-9 items-center justify-center rounded bg-[#FC9D00]/20">
                                 {resource.icon && (
                                     <resource.icon className="h-5 w-5 color-[{resource.color}]" />
                                 )}
                             </div>
-                            <h3 className="mb-2 text-sm font-bold text-[#0b2038]">
+                            <h3 className="mb-2 text-sm font-bold text-navy">
                                 {resource.title}
                             </h3>
-                            <p className="text-[11px] leading-relaxed text-slate-500">
+                            <p className="text-[11px] leading-relaxed text-muted-foreground">
                                 {resource.desc}
                             </p>
                         </div>

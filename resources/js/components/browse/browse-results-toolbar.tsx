@@ -24,10 +24,10 @@ export function BrowseResultsToolbar() {
     return (
         <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-slate-800">
+                <span className="text-xs font-bold text-navy">
                     2 records found
                 </span>
-                <Badge className="rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-medium text-slate-600">
+                <Badge className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
                     {sort}
                 </Badge>
             </div>
@@ -36,7 +36,7 @@ export function BrowseResultsToolbar() {
                 <DropdownMenuTrigger asChild>
                     <Button
                         variant="outline"
-                        className="h-auto gap-1.5 rounded-full border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 shadow-sm hover:bg-slate-50"
+                        className="h-auto gap-1.5 rounded-full border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground shadow-sm hover:bg-search"
                     >
                         <span>Sort</span>
                     </Button>

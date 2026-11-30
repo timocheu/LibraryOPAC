@@ -2,15 +2,15 @@ import { ChevronRight, Mail, MapPin, Phone } from 'lucide-react';
 
 export function PublicFooter() {
     return (
-        <div className="w-full bg-[linear-gradient(180deg,#FFFFFF_0%,#D7E5F3_100%)] font-inter text-slate-700">
+        <div className="w-full bg-[linear-gradient(180deg,#FFFFFF_0%,#EFEFEF_100%)] font-inter text-support">
             {/* FOOTER CONTENT */}
             <footer className="mx-auto max-w-6xl px-4 pb-6 pt-12">
                 {/* LOGO & CONTACT BUTTON */}
-                <div className="flex flex-col items-start justify-between gap-4 border-b border-slate-200 pb-8 md:flex-row md:items-center">
+                <div className="flex flex-col items-start justify-between gap-4 border-b border-border pb-8 md:flex-row md:items-center">
                     {/* Logo Brand */}
                     <div className="flex items-center gap-3">
                         {/* Replace /logo.png with your actual logo image src */}
-                        <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-blue-900/20 bg-white p-0.5 shadow-sm">
+                        <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-navy/20 bg-card p-0.5 shadow-sm">
                             <img
                                 src="images/maryourhelplogo.png"
                                 alt="Mary Our Help Logo"
@@ -18,38 +18,38 @@ export function PublicFooter() {
                             />
                         </div>
                         <div>
-                            <h2 className="text-lg leading-tight font-bold text-slate-800">
+                            <h2 className="text-lg leading-tight font-bold text-navy">
                                 Mary Our Help
                             </h2>
-                            <p className="text-xs font-medium text-slate-500">
+                            <p className="text-xs font-medium text-muted-foreground">
                                 Technical Institute for Women (Cebu) Inc
                             </p>
-                            <p className="text-xs font-medium text-slate-400">
+                            <p className="text-xs font-medium text-muted-foreground">
                                 Online Public Access Catalog (OPAC)
                             </p>
                         </div>
                     </div>
 
                     {/* Contact Button */}
-                    <button className="flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-400 cursor-pointer">
-                        <Mail className="h-4 w-4 text-slate-800" />
+                    <button className="flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold text-support shadow-sm transition hover:border-navy cursor-pointer">
+                        <Mail className="h-4 w-4 text-navy" />
                         <span>Contact us</span>
-                        <ChevronRight className="h-4 w-4 text-slate-500" />
+                        <ChevronRight className="h-4 w-4 text-muted-foreground" />
                     </button>
                 </div>
 
                 {/* NAVIGATION LINKS & INFO GRID */}
-                <div className="grid grid-cols-2 gap-8 py-10 text-xs text-slate-600 md:grid-cols-4">
+                <div className="grid grid-cols-2 gap-8 py-10 text-xs text-muted-foreground md:grid-cols-4">
                     {/* Col 1: Explore */}
                     <div>
-                        <h4 className="mb-4 text-sm font-bold text-slate-900">
+                        <h4 className="mb-4 text-sm font-bold text-navy">
                             Explore
                         </h4>
                         <ul className="space-y-2.5">
                             <li>
                                 <a
                                     href="#"
-                                    className="transition hover:text-blue-900"
+                                    className="transition hover:text-brand-amber-dark"
                                 >
                                     Search Catalog
                                 </a>
@@ -57,7 +57,7 @@ export function PublicFooter() {
                             <li>
                                 <a
                                     href="#"
-                                    className="transition hover:text-blue-900"
+                                    className="transition hover:text-brand-amber-dark"
                                 >
                                     About the Library
                                 </a>
@@ -65,7 +65,7 @@ export function PublicFooter() {
                             <li>
                                 <a
                                     href="#"
-                                    className="transition hover:text-blue-900"
+                                    className="transition hover:text-brand-amber-dark"
                                 >
                                     Library Services
                                 </a>
@@ -73,7 +73,7 @@ export function PublicFooter() {
                             <li>
                                 <a
                                     href="#"
-                                    className="transition hover:text-blue-900"
+                                    className="transition hover:text-brand-amber-dark"
                                 >
                                     Sign in
                                 </a>
@@ -83,14 +83,14 @@ export function PublicFooter() {
 
                     {/* Col 2: Resources */}
                     <div>
-                        <h4 className="mb-4 text-sm font-bold text-slate-900">
+                        <h4 className="mb-4 text-sm font-bold text-navy">
                             Resources
                         </h4>
                         <ul className="space-y-2.5">
                             <li>
                                 <a
                                     href="#"
-                                    className="transition hover:text-blue-900"
+                                    className="transition hover:text-brand-amber-dark"
                                 >
                                     Books & Manuals
                                 </a>
@@ -98,7 +98,7 @@ export function PublicFooter() {
                             <li>
                                 <a
                                     href="#"
-                                    className="transition hover:text-blue-900"
+                                    className="transition hover:text-brand-amber-dark"
                                 >
                                     Digital Collections
                                 </a>
@@ -106,7 +106,7 @@ export function PublicFooter() {
                             <li>
                                 <a
                                     href="#"
-                                    className="transition hover:text-blue-900"
+                                    className="transition hover:text-brand-amber-dark"
                                 >
                                     Thesis & Research
                                 </a>
@@ -114,7 +114,7 @@ export function PublicFooter() {
                             <li>
                                 <a
                                     href="#"
-                                    className="transition hover:text-blue-900"
+                                    className="transition hover:text-brand-amber-dark"
                                 >
                                     E-Resources
                                 </a>
@@ -122,7 +122,7 @@ export function PublicFooter() {
                             <li>
                                 <a
                                     href="#"
-                                    className="transition hover:text-blue-900"
+                                    className="transition hover:text-brand-amber-dark"
                                 >
                                     Periodicals
                                 </a>
@@ -132,14 +132,14 @@ export function PublicFooter() {
 
                     {/* Col 3: About us */}
                     <div>
-                        <h4 className="mb-4 text-sm font-bold text-slate-900">
+                        <h4 className="mb-4 text-sm font-bold text-navy">
                             About us
                         </h4>
                         <ul className="space-y-2.5">
                             <li>
                                 <a
                                     href="#"
-                                    className="transition hover:text-blue-900"
+                                    className="transition hover:text-brand-amber-dark"
                                 >
                                     Our Mission
                                 </a>
@@ -147,7 +147,7 @@ export function PublicFooter() {
                             <li>
                                 <a
                                     href="#"
-                                    className="transition hover:text-blue-900"
+                                    className="transition hover:text-brand-amber-dark"
                                 >
                                     Our Vision
                                 </a>
@@ -155,7 +155,7 @@ export function PublicFooter() {
                             <li>
                                 <a
                                     href="#"
-                                    className="transition hover:text-blue-900"
+                                    className="transition hover:text-brand-amber-dark"
                                 >
                                     Our History
                                 </a>
@@ -163,7 +163,7 @@ export function PublicFooter() {
                             <li>
                                 <a
                                     href="#"
-                                    className="transition hover:text-blue-900"
+                                    className="transition hover:text-brand-amber-dark"
                                 >
                                     Contact Us
                                 </a>
@@ -173,37 +173,37 @@ export function PublicFooter() {
 
                     {/* Col 4: School Library */}
                     <div>
-                        <h4 className="mb-4 text-sm font-bold text-slate-900">
+                        <h4 className="mb-4 text-sm font-bold text-navy">
                             School Library
                         </h4>
                         <ul className="space-y-3">
                             <li className="flex items-start gap-2.5">
-                                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-slate-800" />
+                                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-navy" />
                                 <span>
                                     Km. 17 Tunghaan, Minglanilla Cebu,
                                     Philippines 6046
                                 </span>
                             </li>
                             <li className="flex items-center gap-2.5">
-                                <Phone className="h-4 w-4 shrink-0 text-slate-800" />
+                                <Phone className="h-4 w-4 shrink-0 text-navy" />
                                 <span>+63 947-413-8124 | +63 906-321-9413</span>
                             </li>
                             <li className="flex items-center gap-2.5">
-                                <Mail className="h-4 w-4 shrink-0 text-slate-800" />
+                                <Mail className="h-4 w-4 shrink-0 text-navy" />
                                 <a
                                     href="mailto:info@maryourhelp-cebu.edu.ph"
-                                    className="text-slate-700 hover:underline"
+                                    className="text-support hover:underline"
                                 >
                                     info@maryourhelp-cebu.edu.ph
                                 </a>
                             </li>
-                            <li className="pt-2 text-slate-500">
+                            <li className="pt-2 text-muted-foreground">
                                 Official Website:{' '}
                                 <a
                                     href="https://maryourhelp-cebu.edu.ph"
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="font-medium text-slate-700 hover:underline"
+                                    className="font-medium text-support hover:underline"
                                 >
                                     maryourhelp-cebu.edu.ph
                                 </a>
@@ -213,7 +213,7 @@ export function PublicFooter() {
                 </div>
 
                 {/* BOTTOM COPYRIGHT BAR */}
-                <div className="flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-6 text-[10px] text-slate-500 md:flex-row">
+                <div className="flex flex-col items-center justify-between gap-4 border-t border-border pt-6 text-[10px] text-muted-foreground md:flex-row">
                     <p>
                         © 2026 Mary Our Help Technical Institute for Women
                         (Cebu) Inc. All rights reserved.

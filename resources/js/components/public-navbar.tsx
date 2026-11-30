@@ -31,13 +31,13 @@ export function PublicNavbar() {
     const isBrowseActive = currentPath === '/browse';
 
     return (
-        <header className="w-full border-b border-gray-200 bg-white">
+        <header className="w-full border-b border-border bg-card">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="flex h-20 items-center justify-between">
                     {/* Branding / Logo Section */}
                     <div className="flex items-center gap-3">
                         {/* Circular Logo Image Placeholder */}
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-gray-300 bg-gray-50">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-card">
                             <img
                                 src="images/maryourhelplogo.png"
                                 alt="Mary Our Help Logo"
@@ -55,10 +55,10 @@ export function PublicNavbar() {
                             </span>
 
                             <div className="flex flex-col items-start justify-center pt-1">
-                                <span className="text-base font-bold tracking-tight text-[#1d4ed8] sm:text-xs">
+                                <span className="text-base font-bold tracking-tight text-navy sm:text-xs">
                                     Technical Institute for Women (Cebu) Inc.
                                 </span>
-                                <span className="text-[9px] leading-none text-gray-500">
+                                <span className="text-[9px] leading-none text-muted-foreground">
                                     (Salesian Sisters of St. John Bosco)
                                 </span>
                             </div>
@@ -66,13 +66,13 @@ export function PublicNavbar() {
                     </div>
 
                     {/* Desktop Navigation Links */}
-                    <nav className="hidden items-center space-x-6 text-sm font-medium text-slate-700 md:flex">
+                    <nav className="hidden items-center space-x-6 text-sm font-medium text-support md:flex">
                         <a
                             href={isHomeActive ? '#home' : '/'}
                             className={`group relative py-2 transition-colors ${
                                 isHomeActive
                                     ? 'font-semibold text-[#FFAB20]'
-                                    : 'hover:text-[#1d4ed8]'
+                                    : 'hover:text-brand-amber-dark'
                             }`}
                         >
                             Home
@@ -89,7 +89,7 @@ export function PublicNavbar() {
                             <a
                                 key={item.label}
                                 href={item.href}
-                                className="group relative py-2 transition-colors hover:text-[#1d4ed8]"
+                                className="group relative py-2 transition-colors hover:text-brand-amber-dark"
                             >
                                 {item.label}
                                 <span className="absolute bottom-0 left-0 h-0.5 w-full origin-right scale-x-0 bg-[#1d4ed8] transition-transform duration-300 group-hover:scale-x-100" />
@@ -103,7 +103,7 @@ export function PublicNavbar() {
                             className={`group relative gap-1 py-2 font-medium transition-colors ${
                                 isBrowseActive
                                     ? 'font-semibold text-[#FFAB20] hover:text-[#FFAB20]'
-                                    : 'text-slate-700 hover:text-[#1d4ed8]'
+                                    : 'text-support hover:text-brand-amber-dark'
                             }`}
                         >
                             <Link href="/browse">
@@ -124,11 +124,11 @@ export function PublicNavbar() {
                     <div className="hidden items-center space-x-3 md:flex">
                         <Button
                             variant="outline"
-                            className="border-slate-300 text-sm text-slate-700"
+                            className="border-border text-sm text-support"
                         >
                             Help
                         </Button>
-                        <Button className="bg-[#0f2942] text-sm text-white shadow-sm hover:bg-[#163a5d]">
+                        <Button className="bg-navy text-sm text-white shadow-sm hover:bg-navy-dark">
                             Sign In
                         </Button>
                     </div>
@@ -140,7 +140,7 @@ export function PublicNavbar() {
                                 <Button
                                     variant="ghost"
                                     size="icon"
-                                    className="p-2 text-gray-600 hover:text-gray-900"
+                                    className="p-2 text-muted-foreground hover:text-navy"
                                 >
                                     <Menu className="size-6" />
                                     <span className="sr-only">
@@ -165,7 +165,7 @@ export function PublicNavbar() {
                                                 className={`group relative py-1.5 text-sm transition-colors ${
                                                     isActive
                                                         ? 'font-semibold text-[#FFAB20]'
-                                                        : 'text-gray-700 hover:text-[#1d4ed8]'
+                                                        : 'text-support hover:text-brand-amber-dark'
                                                 }`}
                                             >
                                                 {item.label}
@@ -186,7 +186,7 @@ export function PublicNavbar() {
                                         >
                                             Help
                                         </Button>
-                                        <Button className="w-full bg-[#0f2942] text-white hover:bg-[#163a5d]">
+                                        <Button className="w-full bg-navy text-white hover:bg-navy-dark">
                                             Sign In
                                         </Button>
                                     </div>

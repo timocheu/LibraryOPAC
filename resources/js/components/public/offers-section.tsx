@@ -17,15 +17,15 @@ const lightCards = [
 
 export function OffersSection() {
     return (
-        <section className="bg-white px-6 pt-10 pb-20 lg:px-8">
+        <section className="bg-card px-6 pt-10 pb-20 lg:px-8">
             <div className="mx-auto max-w-7xl">
                 <div className="mb-8 flex items-center justify-between">
-                    <h2 className="text-2xl font-extrabold text-[#0b2038] sm:text-3xl">
+                    <h2 className="text-2xl font-extrabold text-navy sm:text-3xl">
                         Everything the library offers
                     </h2>
                     <a
                         href="#browse"
-                        className="flex items-center gap-1 text-xs font-semibold text-[#0b2038] transition-colors hover:text-[#f59e0b] sm:text-sm"
+                        className="flex items-center gap-1 text-xs font-semibold text-navy transition-colors hover:text-brand-amber-dark sm:text-sm"
                     >
                         Browse all materials
                         <svg
@@ -46,11 +46,11 @@ export function OffersSection() {
 
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
                     {/* Dark Card */}
-                    <div className="flex min-h-[260px] flex-col justify-between rounded-2xl bg-[#0b2038] p-8 text-white">
+                    <div className="flex min-h-[260px] flex-col justify-between rounded-2xl bg-navy p-8 text-white">
                         <div>
                             <div className="mb-6 flex h-10 w-10 items-center justify-center rounded-lg bg-[#1e324a]">
                                 <svg
-                                    className="h-5 w-5 text-[#f59e0b]"
+                                    className="h-5 w-5 text-brand-amber"
                                     fill="none"
                                     stroke="currentColor"
                                     viewBox="0 0 24 24"
@@ -66,7 +66,7 @@ export function OffersSection() {
                             <h3 className="mb-2 text-lg font-bold">
                                 Online Public Access Catalog
                             </h3>
-                            <p className="text-xs leading-relaxed text-slate-300">
+                            <p className="text-xs leading-relaxed text-white/80">
                                 Search titles, authors, subjects and call
                                 numbers, then check copy-level status before you
                                 walk in.
@@ -74,7 +74,7 @@ export function OffersSection() {
                         </div>
                         <a
                             href="#opac"
-                            className="mt-6 inline-flex items-center gap-1 text-xs font-bold text-[#f59e0b] hover:underline"
+                            className="mt-6 inline-flex items-center gap-1 text-xs font-bold text-brand-amber hover:underline"
                         >
                             Search the catalog
                             <svg
@@ -101,23 +101,23 @@ export function OffersSection() {
                         return (
                             <div
                                 key={card.title}
-                                className="flex min-h-[260px] flex-col justify-between rounded-2xl border border-gray-100 bg-white p-8 shadow-[0_2px_10px_rgba(0,0,0,0.04)]"
+                                className="flex min-h-[260px] flex-col justify-between rounded-2xl border border-border bg-card p-8 shadow-[0_2px_10px_rgba(0,0,0,0.04)]"
                             >
                                 <div>
                                     <div className="mb-6 flex h-10 w-10 items-center justify-center rounded-lg bg-[#fff8e7]">
                                         {/* Render the Lucide Icon directly */}
                                         <Icon className="h-5 w-5 text-[#09254B]" strokeWidth={2} />
                                     </div>
-                                    <h3 className="mb-2 text-lg font-bold text-[#0b2038]">
+                                    <h3 className="mb-2 text-lg font-bold text-navy">
                                         {card.title}
                                     </h3>
-                                    <p className="text-xs leading-relaxed text-slate-500">
+                                    <p className="text-xs leading-relaxed text-muted-foreground">
                                         {card.desc}
                                     </p>
                                 </div>
                                 <a
                                     href={`#${card.title.replace(/\s+/g, '-').toLowerCase()}`}
-                                    className="mt-6 inline-flex items-center gap-1 text-xs font-bold text-[#0b2038] transition-colors hover:text-[#f59e0b]"
+                                    className="mt-6 inline-flex items-center gap-1 text-xs font-bold text-navy transition-colors hover:text-brand-amber-dark"
                                 >
                                     {card.linkText}
                                     <svg

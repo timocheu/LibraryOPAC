@@ -32,14 +32,14 @@ export function BrowseResultCard({
     const isAvailable = status === 'available';
 
     return (
-        <Card className="flex cursor-pointer flex-col gap-5 rounded-2xl border-slate-100 p-5 shadow-sm transition hover:shadow-md sm:flex-row" onClick={onDetails}>
-            <div className="flex h-36 w-full shrink-0 items-center justify-center rounded-lg bg-[#0A2246] text-white/20 sm:w-28">
+        <Card className="flex cursor-pointer flex-col gap-5 rounded-2xl border-border p-5 shadow-sm transition hover:shadow-md sm:flex-row" onClick={onDetails}>
+            <div className="flex h-36 w-full shrink-0 items-center justify-center rounded-lg bg-navy text-white/20 sm:w-28">
                 <span className="text-xs font-semibold">COVER</span>
             </div>
 
             <div className="flex-1 space-y-2">
                 <div className="flex items-center justify-between">
-                    <Badge className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-semibold text-slate-600">
+                    <Badge className="rounded-full bg-secondary px-2.5 py-0.5 text-[10px] font-semibold text-muted-foreground">
                         {material}
                     </Badge>
                     {isAvailable ? (
@@ -54,27 +54,27 @@ export function BrowseResultCard({
                 </div>
 
                 <div>
-                    <h3 className="cursor-pointer text-base font-bold text-slate-900 hover:text-blue-900">
+                    <h3 className="cursor-pointer text-base font-bold text-navy hover:text-brand-amber-dark">
                         {title}
                     </h3>
-                    <p className="text-xs text-slate-400">{author}</p>
+                    <p className="text-xs text-muted-foreground">{author}</p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-slate-500">
+                <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-muted-foreground">
                     <span className="flex items-center gap-1">
-                        <MapPin className="size-3.5 text-slate-400" />
+                        <MapPin className="size-3.5 text-muted-foreground" />
                         {location}
                     </span>
                     <span>•</span>
                     <span>Shelf {shelf}</span>
                     <span>•</span>
                     <span className="flex items-center gap-1">
-                        <Hash className="size-3.5 text-slate-400" />
+                        <Hash className="size-3.5 text-muted-foreground" />
                         Call no. {callNo}
                     </span>
                 </div>
 
-                <p className="line-clamp-2 pt-1 text-xs leading-relaxed text-slate-500">
+                <p className="line-clamp-2 pt-1 text-xs leading-relaxed text-muted-foreground">
                     {description}
                 </p>
             </div>

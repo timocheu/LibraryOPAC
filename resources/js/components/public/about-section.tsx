@@ -34,7 +34,7 @@ export function AboutSection() {
                             reading room.
                         </p>
                     </div>
-                    <button className="flex items-center gap-2 rounded-lg bg-[#0b2038] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#153457]">
+                    <button className="flex items-center gap-2 rounded-lg bg-navy px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-dark">
                         Learn more about the library
                         <svg
                             className="h-4 w-4"
@@ -52,7 +52,7 @@ export function AboutSection() {
                     </button>
                 </div>
 
-                <div className="relative aspect-[4/3] overflow-hidden bg-gray-200 shadow-xl">
+                <div className="relative aspect-[4/3] overflow-hidden bg-field shadow-xl">
                     {/* Library Interior Image Placeholder */}
                     <img
                         src="images/maryourhelpherosection2.png"

@@ -1,15 +1,58 @@
-import { Link } from '@inertiajs/react';
-import { create } from '@/routes/materials';
+import { Head } from '@inertiajs/react';
+import { MaterialsPageHeader } from '@/components/materials/materials-page-header';
+import { MaterialsPagination } from '@/components/materials/materials-pagination';
+import { MaterialsTable } from '@/components/materials/materials-table';
+import { MaterialsToolbar } from '@/components/materials/materials-toolbar';
+import { index as materialsIndex } from '@/routes/materials';
+import type { MaterialsIndexProps } from '@/types';
 
-export default function MaterialsIndex() {
+export default function MaterialsIndex({
+    materials,
+    types,
+    statuses,
+    filters,
+}: MaterialsIndexProps) {
+    const hasFilters =
+        filters.search !== '' ||
+        filters.type !== null ||
+        filters.status !== null;
+
     return (
-        <div>
-            <Link
-                href={create()}
-                className="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
-            >
-                Add New Material
-            </Link>
-        </div>
+        <>
+            <Head title="Material" />
+
+            <div className="flex h-full flex-1 flex-col gap-6 p-4 md:p-6">
+                <MaterialsPageHeader />
+
+                <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+                    <div className="border-b border-border p-4 md:p-5">
+                        <MaterialsToolbar
+                            key={filters.search}
+                            filters={filters}
+                            types={types}
+                            statuses={statuses}
+                        />
+                    </div>
+
+                    <MaterialsTable
+                        materials={materials.data}
+                        hasFilters={hasFilters}
+                    />
+
+                    <div className="border-t border-border px-4 py-4 md:px-5">
+                        <MaterialsPagination materials={materials} />
+                    </div>
+                </div>
+            </div>
+        </>
     );
 }
+
+MaterialsIndex.layout = {
+    breadcrumbs: [
+        {
+            title: 'Material',
+            href: materialsIndex(),
+        },
+    ],
+};

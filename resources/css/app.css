@@ -161,6 +161,27 @@
     --sidebar-ring: oklch(0.439 0 0);
 }
 
+.library-shell {
+    --sidebar: #09254b;
+    --sidebar-foreground: #fff;
+    --sidebar-primary: #fbb02d;
+    --sidebar-primary-foreground: #fff;
+    --sidebar-accent: rgb(255 255 255 / 0.1);
+    --sidebar-accent-foreground: #fff;
+    --sidebar-border: #2e6bb2;
+    --sidebar-ring: #2e6bb2;
+    --color-sidebar: #09254b;
+    --color-sidebar-foreground: #fff;
+    --color-sidebar-primary: #fbb02d;
+    --color-sidebar-primary-foreground: #fff;
+    --color-sidebar-accent: rgb(255 255 255 / 0.1);
+    --color-sidebar-accent-foreground: #fff;
+    --color-sidebar-border: #2e6bb2;
+    --color-sidebar-ring: #2e6bb2;
+    --sidebar-width: 225px;
+    --sidebar-width-icon: 56px;
+}
+
 @layer base {
     * {
         @apply border-border;

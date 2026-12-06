@@ -47,13 +47,13 @@ export default function Profile({
                     {({ processing, errors }) => (
                         <>
                             <div className="grid gap-2">
-                                <Label htmlFor="name">Name</Label>
+                                <Label htmlFor="fullname">Full name</Label>
 
                                 <Input
-                                    id="name"
+                                    id="fullname"
                                     className="mt-1 block w-full"
-                                    defaultValue={auth.user.name}
-                                    name="name"
+                                    defaultValue={auth.user.fullname}
+                                    name="fullname"
                                     required
                                     autoComplete="name"
                                     placeholder="Full name"
@@ -61,7 +61,25 @@ export default function Profile({
 
                                 <InputError
                                     className="mt-2"
-                                    message={errors.name}
+                                    message={errors.fullname}
+                                />
+                            </div>
+
+                            <div className="grid gap-2">
+                                <Label htmlFor="id_number">ID number</Label>
+
+                                <Input
+                                    id="id_number"
+                                    className="mt-1 block w-full"
+                                    defaultValue={auth.user.id_number}
+                                    name="id_number"
+                                    required
+                                    placeholder="ID number"
+                                />
+
+                                <InputError
+                                    className="mt-2"
+                                    message={errors.id_number}
                                 />
                             </div>
 

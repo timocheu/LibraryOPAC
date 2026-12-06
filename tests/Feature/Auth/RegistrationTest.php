@@ -14,7 +14,8 @@ test('registration screen can be rendered', function () {
 
 test('new users can register', function () {
     $response = $this->post(route('register.store'), [
-        'name' => 'Test User',
+        'fullname' => 'Test User',
+        'id_number' => 'ID-12345678',
         'email' => 'test@example.com',
         'password' => 'password',
         'password_confirmation' => 'password',

@@ -49,8 +49,9 @@ test('default sidebar header uses the library header design', function () {
     expect($header)
         ->toContain('Mary Our Help Library')
         ->toContain('Search the library...')
-        ->toContain('Library Admin')
-        ->toContain('Dec 17, 2024')
+        ->toContain('Mail')
+        ->not->toContain('Library Admin')
+        ->not->toContain('Dec 17, 2024')
         ->toContain('breadcrumbs.at(-1)?.title');
 
     expect($logo)->toContain('/images/maryourhelplogo.png');

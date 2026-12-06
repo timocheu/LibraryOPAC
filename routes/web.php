@@ -10,6 +10,8 @@ Route::inertia('librarian', 'librarian/index')->name('librarian');
 
 Route::inertia('librarian/attendance', 'librarian/attendance')->name('librarian.attendance');
 
+Route::inertia('librarian/user-management', 'librarian/user-management')->name('librarian.user-management');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
 });

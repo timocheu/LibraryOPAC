@@ -7,6 +7,7 @@ import {
     FileText,
     Home,
     Search,
+    Users,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { LibrarianUserProfile } from '@/components/librarian/librarian-user-profile';
@@ -22,7 +23,7 @@ import {
 } from '@/components/ui/sidebar';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { librarian } from '@/routes';
-import { attendance } from '@/routes/librarian';
+import { attendance, userManagement } from '@/routes/librarian';
 import type { NavItem } from '@/types';
 
 const primaryNavItems: NavItem[] = [
@@ -40,6 +41,11 @@ const primaryNavItems: NavItem[] = [
         title: 'Attendance Tab',
         href: attendance(),
         icon: CalendarCheck,
+    },
+    {
+        title: 'User Management',
+        href: userManagement(),
+        icon: Users,
     },
     {
         title: 'Search Tab',

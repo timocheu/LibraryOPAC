@@ -8,6 +8,7 @@ test('librarian pages use the persistent app layout', function () {
     foreach ([
         'js/pages/librarian/index.tsx',
         'js/pages/librarian/attendance.tsx',
+        'js/pages/librarian/user-management.tsx',
     ] as $page) {
         $contents = file_get_contents(resource_path($page));
 
@@ -24,6 +25,7 @@ test('app sidebar uses the librarian design', function () {
         'Home',
         'Material Tab',
         'Attendance Tab',
+        'User Management',
         'Search Tab',
         'Transaction Tab',
         'Reservation Tab',
@@ -34,7 +36,8 @@ test('app sidebar uses the librarian design', function () {
 
     expect($sidebar)
         ->toContain('librarian()')
-        ->toContain('attendance()');
+        ->toContain('attendance()')
+        ->toContain('userManagement()');
 });
 
 test('default sidebar header uses the library header design', function () {

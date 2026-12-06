@@ -1,4 +1,4 @@
-import { PanelLeft, Search, UserCheck } from 'lucide-react';
+import { Mail, PanelLeft, Search } from 'lucide-react';
 
 type LibrarianHeaderProps = {
     title?: string;
@@ -56,20 +56,15 @@ export function LibrarianHeader({
                     />
                 </div>
 
-                {/* Right User Profile */}
+                {/* Right Mail Action */}
                 <div className="flex items-center">
-                    <div className="flex items-center justify-center text-[#092550]">
-                        <UserCheck className="h-5 w-5 stroke-[2.2]" />
-                    </div>
-                    <div className="mx-3 h-6 w-[1px] bg-gray-200" />
-                    <div className="flex flex-col text-right sm:text-left">
-                        <span className="text-[11px] leading-tight font-semibold text-[#1D3B6B]">
-                            Library Admin
-                        </span>
-                        <span className="text-[9px] leading-tight text-gray-400">
-                            Dec 17, 2024
-                        </span>
-                    </div>
+                    <button
+                        type="button"
+                        aria-label="Messages"
+                        className="flex cursor-pointer items-center justify-center text-[#092550] transition-opacity hover:opacity-80"
+                    >
+                        <Mail className="h-5 w-5 stroke-[2.2]" />
+                    </button>
                 </div>
             </div>
         </header>

@@ -8,6 +8,7 @@ import {
     SheetTitle,
     SheetTrigger,
 } from '@/components/ui/sheet';
+import { login } from '@/routes';
 
 const mobileNavItems = [
     { label: 'Home', href: '/', activeHref: '/' },
@@ -129,7 +130,7 @@ export function PublicNavbar() {
                             Help
                         </Button>
                         <Button className="bg-navy text-sm text-white shadow-sm hover:bg-navy-dark">
-                            Sign In
+                        <Link href={login()}>Sign In</Link>
                         </Button>
                     </div>
 

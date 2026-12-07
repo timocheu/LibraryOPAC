@@ -235,7 +235,7 @@ class MaterialSeeder extends Seeder
             ],
             [
                 'title' => 'AI Fundamentals',
-                'type' => 'E-Resource',
+                'type' => 'Magazine',
                 'category' => 'Reference',
                 'description' => 'An introductory reference on artificial intelligence.',
                 'edition' => '2026 edition',

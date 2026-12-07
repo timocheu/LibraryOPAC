@@ -17,13 +17,13 @@ class MaterialLookupSeeder extends Seeder
     {
         $this->seedLookup('material_types', [
             'Book',
-            'Course Material',
-            'Audio Visual Collection',
             'Journal',
-            'E-Journal',
-            'E-Resource',
-            'Thesis',
-            'Periodicals',
+            'Magazine',
+            /* 'E-Journal', */
+            /* 'Audio Visual Collection', */
+            /* 'E-Resource', */
+            /* 'Thesis', */
+            /* 'Periodicals', */
         ]);
 
         $this->seedLookup('material_categories', [
@@ -60,8 +60,10 @@ class MaterialLookupSeeder extends Seeder
             'Available',
             'Borrowed',
             'Reserved',
+            'Damaged',
+            'Reserved',
             'Lost',
-            'Withdrawn',
+            'Reference',
         ]);
     }
 

@@ -1,3 +1,5 @@
+import type { PaginationLink } from './users';
+
 export type MaterialListItem = {
     id: number;
     title: string;
@@ -136,11 +138,6 @@ export type MaterialFilters = {
     status: number | null;
 };
 
-export type PaginationLink = {
-    url: string | null;
-    label: string;
-    active: boolean;
-};
 
 export type PaginatedMaterials = {
     data: MaterialListItem[];

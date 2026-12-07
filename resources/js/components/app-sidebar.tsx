@@ -7,6 +7,7 @@ import {
     LayoutGrid,
     Search,
     School,
+    Users,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
@@ -23,6 +24,7 @@ import {
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
 import { index as materialsIndex } from '@/routes/materials';
+import { index as usersIndex } from '@/routes/users';
 import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
@@ -65,6 +67,11 @@ const mainNavItems: NavItem[] = [
         title: 'Course Material',
         href: '#',
         icon: Book,
+    },
+    {
+        title: 'User Management',
+        href: usersIndex(),
+        icon: Users,
     },
 ];
 

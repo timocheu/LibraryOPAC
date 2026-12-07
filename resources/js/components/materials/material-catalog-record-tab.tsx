@@ -41,7 +41,6 @@ export function MaterialCatalogRecordTab({
         { label: 'Edition', value: material.edition },
         { label: 'Publisher', value: publisher },
         { label: 'Subjects', value: material.subject },
-        { label: 'Program', value: material.programs.join(', ') },
         { label: 'Pages', value: material.page_count },
         {
             label: 'Accession No.',

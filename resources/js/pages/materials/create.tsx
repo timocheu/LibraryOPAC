@@ -31,15 +31,32 @@ const lookupOptions = (lookups: MaterialFilterOption[]): MaterialFormOption[] =>
 
 const authorTypeOptions = toOptions(['Personal', 'Corporate']);
 
+function singularTypeLabel(name: string): string {
+    if (name.endsWith('s')) {
+        return name.slice(0, -1);
+    }
+
+    return name;
+}
+
+function pluralizeTypeName(name: string): string {
+    if (name.endsWith('s')) {
+        return name;
+    }
+
+    return `${name}s`;
+}
+
 export default function CreateMaterial({
     types,
     categories,
     locations,
     statuses,
+    selectedType,
 }: MaterialCreateProps) {
     const { data, setData, post, processing, errors, reset } =
         useForm<MaterialFormData>({
-            material_type_id: '',
+            material_type_id: selectedType ? String(selectedType.id) : '',
             category_id: '',
             title: '',
             description: '',
@@ -62,6 +79,16 @@ export default function CreateMaterial({
             is_borrowable: true,
         });
 
+    const backHref = selectedType
+        ? materialsIndex({ query: { type: selectedType.name } })
+        : materialsIndex();
+    const pageTitle = selectedType
+        ? `Add ${singularTypeLabel(selectedType.name)}`
+        : 'Add new material';
+    const intro = selectedType
+        ? `Create a complete catalog and copy record for ${selectedType.name.toLowerCase()}.`
+        : 'Create a complete catalog and copy record.';
+
     function saveMaterial(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
@@ -78,38 +105,63 @@ export default function CreateMaterial({
 
     return (
         <div className="ils-app-shell">
-            <Head title="Add New Material" />
+            <Head title={pageTitle} />
 
             <div className="ils-page">
                 <main className="ils-main">
-                    <Link className="ils-back-link" href={materialsIndex()}>
+                    <Link className="ils-back-link" href={backHref}>
                         <ArrowLeft aria-hidden="true" />
                         Back to materials
                     </Link>
-                    <h1>Add new material</h1>
-                    <p className="ils-intro">
-                        Create a complete catalog and copy record.
-                    </p>
+                    <h1>{pageTitle}</h1>
+                    <p className="ils-intro">{intro}</p>
 
                     <form className="ils-form" onSubmit={saveMaterial}>
                         <MaterialFormSection
                             number="1"
                             title="Material classification"
-                            description="Select the material type and catalog category."
+                            description={
+                                selectedType
+                                    ? 'Material type is preselected for this tab. Choose a catalog category.'
+                                    : 'Select the material type and catalog category.'
+                            }
                         >
                             <div className="ils-form-grid ils-classification-grid">
-                                <MaterialFormField
-                                    label="Material Type"
-                                    placeholder="Select material type"
-                                    required
-                                    name="material_type_id"
-                                    value={data.material_type_id}
-                                    onChange={(value) =>
-                                        setData('material_type_id', value)
-                                    }
-                                    options={lookupOptions(types)}
-                                    error={errors.material_type_id}
-                                />
+                                {selectedType ? (
+                                    <div className="ils-field">
+                                        <span>Material Type *</span>
+                                        <input
+                                            type="hidden"
+                                            name="material_type_id"
+                                            value={data.material_type_id}
+                                        />
+                                        <input
+                                            id="material_type_id"
+                                            value={selectedType.name}
+                                            readOnly
+                                            aria-readonly="true"
+                                            className="cursor-not-allowed"
+                                        />
+                                        {errors.material_type_id && (
+                                            <small className="ils-field-error">
+                                                {errors.material_type_id}
+                                            </small>
+                                        )}
+                                    </div>
+                                ) : (
+                                    <MaterialFormField
+                                        label="Material Type"
+                                        placeholder="Select material type"
+                                        required
+                                        name="material_type_id"
+                                        value={data.material_type_id}
+                                        onChange={(value) =>
+                                            setData('material_type_id', value)
+                                        }
+                                        options={lookupOptions(types)}
+                                        error={errors.material_type_id}
+                                    />
+                                )}
                                 <MaterialFormField
                                     label="Category"
                                     placeholder="Select category"

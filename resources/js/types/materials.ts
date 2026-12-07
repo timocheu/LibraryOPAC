@@ -53,6 +53,7 @@ export type MaterialCreateProps = {
     categories: MaterialFilterOption[];
     locations: MaterialFilterOption[];
     statuses: MaterialFilterOption[];
+    selectedType: MaterialFilterOption | null;
 };
 
 export type MaterialEditAuthor = {
@@ -157,4 +158,5 @@ export type MaterialsIndexProps = {
     types: MaterialFilterOption[];
     statuses: MaterialFilterOption[];
     filters: MaterialFilters;
+    activeType: MaterialFilterOption | null;
 };

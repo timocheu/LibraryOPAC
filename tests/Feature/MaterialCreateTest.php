@@ -27,6 +27,23 @@ test('authenticated users can view the create material page', function () {
             ->where('locations.0.id', $location->id)
             ->has('statuses', 1)
             ->where('statuses.0.id', $status->id)
+            ->where('selectedType', null)
+        );
+});
+
+test('create material page accepts a selected type', function () {
+    $type = MaterialType::create(['name' => 'Book']);
+    MaterialCategory::create(['name' => 'Textbook']);
+    Location::create(['name' => 'Main Library']);
+    MaterialStatus::create(['name' => 'Available']);
+
+    $this->actingAs(User::factory()->create())
+        ->get(route('materials.create', ['type' => 'Book']))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('materials/create')
+            ->where('selectedType.name', 'Book')
+            ->where('selectedType.id', $type->id)
         );
 });
 

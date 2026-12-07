@@ -17,12 +17,14 @@ type MaterialsToolbarProps = {
     filters: MaterialFilters;
     types: MaterialFilterOption[];
     statuses: MaterialFilterOption[];
+    activeType: MaterialFilterOption | null;
 };
 
 export function MaterialsToolbar({
     filters,
     types,
     statuses,
+    activeType,
 }: MaterialsToolbarProps) {
     const [search, setSearch] = useState(filters.search);
 
@@ -32,12 +34,13 @@ export function MaterialsToolbar({
             type: next.type !== undefined ? next.type : filters.type,
             status: next.status !== undefined ? next.status : filters.status,
         };
+        const typeQuery = activeType ? activeType.name : nextFilters.type;
 
         router.get(
             materialsIndex.url({
                 query: {
                     search: nextFilters.search || null,
-                    type: nextFilters.type,
+                    type: typeQuery,
                     status: nextFilters.status,
                 },
             }),
@@ -58,29 +61,34 @@ export function MaterialsToolbar({
     return (
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="grid gap-3 sm:grid-cols-2 lg:flex">
-                <Select
-                    value={filters.type ? String(filters.type) : 'all'}
-                    onValueChange={(value) =>
-                        applyFilters({
-                            type: value === 'all' ? null : Number(value),
-                        })
-                    }
-                >
-                    <SelectTrigger
-                        aria-label="Filter by material type"
-                        className="h-10 w-full bg-card sm:min-w-44"
+                {!activeType && (
+                    <Select
+                        value={filters.type ? String(filters.type) : 'all'}
+                        onValueChange={(value) =>
+                            applyFilters({
+                                type: value === 'all' ? null : Number(value),
+                            })
+                        }
                     >
-                        <SelectValue placeholder="All types" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="all">All types</SelectItem>
-                        {types.map((type) => (
-                            <SelectItem key={type.id} value={String(type.id)}>
-                                {type.name}
-                            </SelectItem>
-                        ))}
-                    </SelectContent>
-                </Select>
+                        <SelectTrigger
+                            aria-label="Filter by material type"
+                            className="h-10 w-full bg-card sm:min-w-44"
+                        >
+                            <SelectValue placeholder="All types" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="all">All types</SelectItem>
+                            {types.map((type) => (
+                                <SelectItem
+                                    key={type.id}
+                                    value={String(type.id)}
+                                >
+                                    {type.name}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                )}
 
                 <Select
                     value={filters.status ? String(filters.status) : 'all'}

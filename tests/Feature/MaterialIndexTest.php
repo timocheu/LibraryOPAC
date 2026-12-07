@@ -137,6 +137,35 @@ test('materials can be filtered by type and copy status', function () {
         );
 });
 
+test('materials can be filtered by type name', function () {
+    $book = MaterialType::create(['name' => 'Book']);
+    $journal = MaterialType::create(['name' => 'Journal']);
+
+    Material::factory()->for($book, 'materialType')->create(['title' => 'Professional Cooking']);
+    Material::factory()->for($journal, 'materialType')->create(['title' => 'Culinary Digest']);
+
+    $this->actingAs(User::factory()->create())
+        ->get(route('materials.index', ['type' => 'Book']))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->has('materials.data', 1)
+            ->where('materials.data.0.title', 'Professional Cooking')
+            ->where('activeType.name', 'Book')
+            ->where('activeType.id', $book->id)
+        );
+});
+
+test('materials index exposes null active type by default', function () {
+    MaterialType::create(['name' => 'Book']);
+
+    $this->actingAs(User::factory()->create())
+        ->get(route('materials.index'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('activeType', null)
+        );
+});
+
 test('the material index paginates results', function () {
     $user = User::factory()->create();
 

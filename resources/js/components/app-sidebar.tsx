@@ -45,6 +45,21 @@ const mainNavItems: NavItem[] = [
         title: 'Material',
         href: materialsIndex(),
         icon: LibraryBig,
+        items: [
+            { title: 'All materials', href: materialsIndex() },
+            {
+                title: 'Books',
+                href: materialsIndex({ query: { type: 'Book' } }),
+            },
+            {
+                title: 'Journals',
+                href: materialsIndex({ query: { type: 'Journal' } }),
+            },
+            {
+                title: 'Magazines',
+                href: materialsIndex({ query: { type: 'Magazine' } }),
+            },
+        ],
     },
     {
         title: 'Course Material',

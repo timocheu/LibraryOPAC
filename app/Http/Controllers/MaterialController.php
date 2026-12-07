@@ -29,9 +29,27 @@ class MaterialController extends Controller
      */
     public function index(Request $request): Response
     {
+        $typeParam = $request->query('type');
+        $activeType = null;
+        $typeId = null;
+
+        if (is_string($typeParam) && trim($typeParam) !== '') {
+            $typeParam = trim($typeParam);
+
+            if (ctype_digit($typeParam)) {
+                $typeId = (int) $typeParam;
+                $activeType = MaterialType::query()->find($typeId, ['id', 'name']);
+            } else {
+                $activeType = MaterialType::query()
+                    ->whereRaw('LOWER(name) = ?', [strtolower($typeParam)])
+                    ->first(['id', 'name']);
+                $typeId = $activeType?->id;
+            }
+        }
+
         $filters = [
             'search' => trim($request->string('search')->toString()),
-            'type' => $request->integer('type') ?: null,
+            'type' => $typeId,
             'status' => $request->integer('status') ?: null,
         ];
 
@@ -78,19 +96,34 @@ class MaterialController extends Controller
             'types' => MaterialType::query()->orderBy('name')->get(['id', 'name']),
             'statuses' => MaterialStatus::query()->orderBy('name')->get(['id', 'name']),
             'filters' => $filters,
+            'activeType' => $activeType?->only(['id', 'name']),
         ]);
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create(): Response
+    public function create(Request $request): Response
     {
+        $typeParam = $request->query('type');
+        $selectedType = null;
+
+        if (is_string($typeParam) && trim($typeParam) !== '') {
+            $typeParam = trim($typeParam);
+
+            $selectedType = ctype_digit($typeParam)
+                ? MaterialType::query()->find((int) $typeParam, ['id', 'name'])
+                : MaterialType::query()
+                    ->whereRaw('LOWER(name) = ?', [strtolower($typeParam)])
+                    ->first(['id', 'name']);
+        }
+
         return Inertia::render('materials/create', [
             'types' => MaterialType::query()->orderBy('name')->get(['id', 'name']),
             'categories' => MaterialCategory::query()->orderBy('name')->get(['id', 'name']),
             'locations' => Location::query()->orderBy('name')->get(['id', 'name']),
             'statuses' => MaterialStatus::query()->orderBy('name')->get(['id', 'name']),
+            'selectedType' => $selectedType?->only(['id', 'name']),
         ]);
     }
 

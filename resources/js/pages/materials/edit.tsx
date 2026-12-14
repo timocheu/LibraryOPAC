@@ -158,6 +158,14 @@ export default function EditMaterial({ material, types, categories, locations, s
                                         <MaterialFormField className="ils-wide" label="Notes" placeholder="Notes" multiline name="notes" value={data.notes} onChange={(value) => setData('notes', value)} error={errors.notes} />
                                     </>
                                 )}
+
+                                <MaterialPictureUpload
+                                    className="ils-wide"
+                                    label={isPeriodical ? 'Cover page' : 'Material picture'}
+                                    currentUrl={material.picture_url}
+                                    onChange={(file) => setData('picture', file)}
+                                    error={errors.picture}
+                                />
                             </div>
                         </MaterialFormSection>
 
@@ -169,10 +177,6 @@ export default function EditMaterial({ material, types, categories, locations, s
                                 <MaterialFormField label="Status" placeholder="Select status" required name="status_id" value={data.status_id} onChange={(value) => setData('status_id', value)} options={lookupOptions(statuses)} error={errors.status_id} />
                                 <MaterialFormField label="Source of fund" placeholder="e.g. Donation, School fund" required name="source_of_fund" value={data.source_of_fund} onChange={(value) => setData('source_of_fund', value)} error={errors.source_of_fund} />
                             </div>
-                        </MaterialFormSection>
-
-                        <MaterialFormSection number="4" title={isPeriodical ? 'Cover page' : 'Material picture'} description="Upload a picture of the material (optional).">
-                            <MaterialPictureUpload currentUrl={material.picture_url} onChange={(file) => setData('picture', file)} error={errors.picture} />
                         </MaterialFormSection>
 
                         <MaterialFormActions processing={processing} onCancel={() => window.history.back()} />

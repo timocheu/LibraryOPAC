@@ -11,11 +11,13 @@ export function MaterialPictureUpload({
     error,
     currentUrl = null,
     className,
+    label = 'Material picture',
 }: {
     onChange: (file: File | null) => void;
     error?: string;
     currentUrl?: string | null;
     className?: string;
+    label?: string;
 }) {
     const inputRef = useRef<HTMLInputElement>(null);
     const blobUrlRef = useRef<string | null>(null);
@@ -76,7 +78,7 @@ export function MaterialPictureUpload({
 
     return (
         <div className={cn('ils-field', className)}>
-            <span>Material picture</span>
+            <span>{label}</span>
             <input
                 ref={inputRef}
                 id="picture"

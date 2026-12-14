@@ -54,7 +54,7 @@ export function MaterialDetailHeader({
         [material.type, material.category].filter(Boolean).join(' • ') ||
         'Unclassified';
     const authorLine = material.authors.length
-        ? material.authors.join(', ')
+        ? material.authors.map((author) => author.name).join(', ')
         : (material.editor ?? 'Unknown author');
 
     return (

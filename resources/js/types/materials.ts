@@ -22,6 +22,7 @@ export type MaterialFormOption = {
 };
 
 export type MaterialAuthorEntry = {
+    type: 'Personal' | 'Corporate' | '';
     name: string;
 };
 
@@ -38,15 +39,18 @@ export type MaterialFormData = {
     place_of_publication: string;
     series: string;
     subject: string;
+    source_of_fund: string;
     isbn: string;
+    issn: string;
+    issue_number: string;
+    volume_number: string;
+    summary: string;
     page_count: string;
     picture: File | null;
     accession_no: string;
     call_no: string;
     location_id: string;
-    shelf_no: string;
     status_id: string;
-    is_borrowable: boolean;
 };
 
 export type MaterialCreateProps = {
@@ -58,6 +62,7 @@ export type MaterialCreateProps = {
 };
 
 export type MaterialEditAuthor = {
+    type: 'Personal' | 'Corporate';
     name: string;
 };
 
@@ -66,7 +71,6 @@ export type MaterialEditCopy = {
     accession_no: string;
     call_no: string;
     location_id: number;
-    shelf_no: string | null;
     status_id: number;
     is_borrowable: boolean;
 };
@@ -85,7 +89,12 @@ export type MaterialEditData = {
     place_of_publication: string | null;
     series: string | null;
     subject: string | null;
+    source_of_fund: string | null;
     isbn: string | null;
+    issn: string | null;
+    issue_number: string | null;
+    volume_number: string | null;
+    summary: string | null;
     page_count: number | null;
     picture_url: string | null;
     copy: MaterialEditCopy | null;
@@ -100,7 +109,6 @@ export type MaterialShowCopy = {
     accession_no: string;
     call_no: string;
     location: string | null;
-    shelf_no: string | null;
     status: string | null;
     is_borrowable: boolean;
 };
@@ -110,9 +118,10 @@ export type MaterialShowData = {
     title: string;
     description: string | null;
     subject: string | null;
+    source_of_fund: string | null;
     type: string | null;
     category: string | null;
-    authors: string[];
+    authors: MaterialEditAuthor[];
     editor: string | null;
     edition: string | null;
     year_published: number | null;
@@ -120,6 +129,10 @@ export type MaterialShowData = {
     place_of_publication: string | null;
     series: string | null;
     isbn: string | null;
+    issn: string | null;
+    issue_number: string | null;
+    volume_number: string | null;
+    summary: string | null;
     page_count: number | null;
     picture_url: string | null;
     programs: string[];
@@ -135,7 +148,6 @@ export type MaterialFilters = {
     type: number | null;
     status: number | null;
 };
-
 
 export type PaginatedMaterials = {
     data: MaterialListItem[];

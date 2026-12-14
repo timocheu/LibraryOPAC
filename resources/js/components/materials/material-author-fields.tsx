@@ -1,6 +1,11 @@
 import { Plus, X } from 'lucide-react';
 import { MaterialFormField } from '@/components/materials/material-form-field';
-import type { MaterialAuthorEntry } from '@/types';
+import type { MaterialAuthorEntry, MaterialFormOption } from '@/types';
+
+const authorTypeOptions: MaterialFormOption[] = [
+    { value: 'Personal', label: 'Personal' },
+    { value: 'Corporate', label: 'Corporate' },
+];
 
 export function MaterialAuthorFields({
     authors,
@@ -11,16 +16,16 @@ export function MaterialAuthorFields({
     onChange: (authors: MaterialAuthorEntry[]) => void;
     errors?: Partial<Record<string, string>>;
 }) {
-    function updateAuthor(index: number, name: string) {
+    function updateAuthor(index: number, patch: Partial<MaterialAuthorEntry>) {
         onChange(
             authors.map((author, authorIndex) =>
-                authorIndex === index ? { ...author, name } : author,
+                authorIndex === index ? { ...author, ...patch } : author,
             ),
         );
     }
 
     function addAuthor() {
-        onChange([...authors, { name: '' }]);
+        onChange([...authors, { type: 'Personal', name: '' }]);
     }
 
     function removeAuthor(index: number) {
@@ -44,11 +49,25 @@ export function MaterialAuthorFields({
                 authors.map((author, index) => (
                     <div className="ils-author-row" key={index}>
                         <MaterialFormField
+                            label={index === 0 ? 'Author type' : 'Type'}
+                            name={`authors.${index}.type`}
+                            value={author.type}
+                            onChange={(value) =>
+                                updateAuthor(index, {
+                                    type: value as MaterialAuthorEntry['type'],
+                                })
+                            }
+                            options={authorTypeOptions}
+                            placeholder="Select type"
+                            error={errors[`authors.${index}.type`]}
+                            className="mb-0 min-w-0 flex-[0.8]"
+                        />
+                        <MaterialFormField
                             label={index === 0 ? 'Author' : `Author ${index + 1}`}
                             name={`authors.${index}.name`}
                             placeholder="Surname, Firstname"
                             value={author.name}
-                            onChange={(value) => updateAuthor(index, value)}
+                            onChange={(value) => updateAuthor(index, { name: value })}
                             error={errors[`authors.${index}.name`]}
                             className="mb-0 min-w-0 flex-1"
                         />
@@ -65,11 +84,7 @@ export function MaterialAuthorFields({
                 ))
             )}
 
-            <button
-                type="button"
-                className="ils-add-author"
-                onClick={addAuthor}
-            >
+            <button type="button" className="ils-add-author" onClick={addAuthor}>
                 <Plus className="size-3.5" />
                 Add another author
             </button>

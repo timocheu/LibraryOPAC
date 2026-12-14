@@ -3,21 +3,23 @@ import type { UserListItem } from '@/types';
 import { UserTableRow } from './user-table-row';
 
 const columns = [
-    { label: 'User ID', className: 'w-[10%]' },
-    { label: 'Full Name', className: 'w-[20%]' },
-    { label: 'Email', className: 'w-[24%]' },
-    { label: 'Verified', className: 'w-[12%]' },
-    { label: 'Role', className: 'w-[12%]' },
+    { label: 'User ID', className: 'w-[12%]' },
+    { label: 'Full Name', className: 'w-[18%]' },
+    { label: 'Email', className: 'w-[22%]' },
+    { label: 'Verified', className: 'w-[10%]' },
+    { label: 'Role', className: 'w-[10%]' },
     { label: 'Status', className: 'w-[10%]' },
-    { label: 'Action', className: 'w-[12%] text-right' },
+    { label: 'Action', className: 'w-[18%] text-right' },
 ];
 
 export function UsersTable({
     users,
     hasSearch,
+    canManageRoles,
 }: {
     users: UserListItem[];
     hasSearch: boolean;
+    canManageRoles: string[];
 }) {
     if (users.length === 0) {
         return (
@@ -37,7 +39,7 @@ export function UsersTable({
 
     return (
         <div className="overflow-x-auto">
-            <table className="w-full min-w-[920px] text-left text-sm">
+            <table className="w-full min-w-[980px] text-left text-sm">
                 <thead className="bg-secondary/60 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
                     <tr>
                         {columns.map((column) => (
@@ -53,7 +55,11 @@ export function UsersTable({
                 </thead>
                 <tbody>
                     {users.map((user) => (
-                        <UserTableRow key={user.id} user={user} />
+                        <UserTableRow
+                            key={user.id}
+                            user={user}
+                            canManageRoles={canManageRoles}
+                        />
                     ))}
                 </tbody>
             </table>

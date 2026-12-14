@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, Newspaper, Plus, ScrollText } from 'lucide-react';
+import { BookOpen, FileText, Newspaper, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
@@ -19,14 +19,14 @@ const materialTypeOptions = [
         icon: BookOpen,
     },
     {
-        name: 'Magazine',
-        description: 'Periodicals and issues.',
+        name: 'Periodical Reference',
+        description: 'Magazines, journals, and periodicals (ISSN).',
         icon: Newspaper,
     },
     {
-        name: 'Journal',
-        description: 'Research and academic journals.',
-        icon: ScrollText,
+        name: 'Research',
+        description: 'Research papers with abstract and accession details.',
+        icon: FileText,
     },
 ] as const;
 
@@ -89,7 +89,7 @@ export function MaterialsPageHeader({
                                         href={create({
                                             query: { type: option.name },
                                         })}
-                                        className="flex items-center gap-4 rounded-xl border border-border bg-card p-4 text-left transition-colors hover:border-brand-amber/60 hover:bg-secondary/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                                        className="flex items-center gap-4 rounded-xl border border-border bg-card p-4 text-left transition-colors hover:border-brand-amber/60 hover:bg-secondary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                     >
                                         <div className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-navy/5 text-navy">
                                             <Icon className="size-5" />

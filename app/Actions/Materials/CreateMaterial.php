@@ -3,6 +3,7 @@
 namespace App\Actions\Materials;
 
 use App\Models\Material;
+use App\Models\MaterialStatus;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 
@@ -31,7 +32,12 @@ class CreateMaterial
                 'place_of_publication' => $data['place_of_publication'] ?? null,
                 'series' => $data['series'] ?? null,
                 'subject' => $data['subject'] ?? null,
+                'source_of_fund' => $data['source_of_fund'] ?? null,
                 'isbn' => $data['isbn'] ?? null,
+                'issn' => $data['issn'] ?? null,
+                'issue_number' => $data['issue_number'] ?? null,
+                'volume_number' => $data['volume_number'] ?? null,
+                'summary' => $data['summary'] ?? null,
                 'page_count' => $data['page_count'] ?? null,
                 'file_path' => $picture instanceof UploadedFile
                     ? $picture->store('materials', 'public')
@@ -42,18 +48,24 @@ class CreateMaterial
                 'accession_no' => $data['accession_no'],
                 'call_no' => $data['call_no'],
                 'location_id' => $data['location_id'],
-                'shelf_no' => $data['shelf_no'] ?? null,
                 'status_id' => $data['status_id'],
-                'is_borrowable' => $data['is_borrowable'],
+                'is_borrowable' => $this->isBorrowable((int) $data['status_id']),
             ]);
 
             $this->syncMaterialAuthors->handle(
                 $material,
-                $data['authors'],
+                $data['authors'] ?? [],
                 $data['editor'] ?? null,
             );
 
             return $material;
         });
+    }
+
+    private function isBorrowable(int $statusId): bool
+    {
+        $status = MaterialStatus::query()->whereKey($statusId)->value('name');
+
+        return strtolower((string) $status) === 'available';
     }
 }

@@ -11,7 +11,7 @@ class SyncMaterialAuthors
     /**
      * Replace the author and editor relationships for a material.
      *
-     * @param  array<int, array{name: string}>  $authors
+     * @param  array<int, array{name: string, type?: string|null}>  $authors
      */
     public function handle(Material $material, array $authors, ?string $editor = null): void
     {
@@ -26,9 +26,12 @@ class SyncMaterialAuthors
                 continue;
             }
 
+            $type = trim((string) ($authorData['type'] ?? 'Personal'));
+            $type = in_array($type, ['Personal', 'Corporate'], true) ? $type : 'Personal';
+
             $author = Author::query()->firstOrCreate([
                 'name' => $name,
-                'type' => 'Personal',
+                'type' => $type,
             ]);
 
             $material->authors()->attach($author->id, [

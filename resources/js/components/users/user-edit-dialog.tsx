@@ -23,9 +23,23 @@ import {
 import { update } from '@/routes/users';
 import type { UserListItem } from '@/types';
 
-export function UserEditDialog({ user }: { user: UserListItem }) {
+const roleLabels: Record<string, string> = {
+    student: 'Student',
+    teacher: 'Teacher',
+    librarian: 'Librarian',
+    admin: 'Admin',
+};
+
+export function UserEditDialog({
+    user,
+    canManageRoles,
+}: {
+    user: UserListItem;
+    canManageRoles: string[];
+}) {
     const [open, setOpen] = useState(false);
     const form = useForm({
+        user_id: user.user_id ?? '',
         name: user.name,
         email: user.email,
         role: user.role,
@@ -40,6 +54,10 @@ export function UserEditDialog({ user }: { user: UserListItem }) {
         });
     }
 
+    const roleOptions = canManageRoles.includes(user.role)
+        ? canManageRoles
+        : [...canManageRoles, user.role];
+
     return (
         <Dialog
             open={open}
@@ -48,6 +66,7 @@ export function UserEditDialog({ user }: { user: UserListItem }) {
 
                 if (value) {
                     form.setData({
+                        user_id: user.user_id ?? '',
                         name: user.name,
                         email: user.email,
                         role: user.role,
@@ -77,9 +96,24 @@ export function UserEditDialog({ user }: { user: UserListItem }) {
 
                 <form className="space-y-4" onSubmit={submit}>
                     <div className="space-y-2">
-                        <Label htmlFor={`user-name-${user.id}`}>
-                            Full name
-                        </Label>
+                        <Label htmlFor={`user-user-id-${user.id}`}>User ID</Label>
+                        <Input
+                            id={`user-user-id-${user.id}`}
+                            value={form.data.user_id}
+                            onChange={(event) =>
+                                form.setData('user_id', event.target.value)
+                            }
+                            required
+                        />
+                        {form.errors.user_id && (
+                            <p className="text-xs text-destructive">
+                                {form.errors.user_id}
+                            </p>
+                        )}
+                    </div>
+
+                    <div className="space-y-2">
+                        <Label htmlFor={`user-name-${user.id}`}>Full name</Label>
                         <Input
                             id={`user-name-${user.id}`}
                             value={form.data.name}
@@ -117,20 +151,17 @@ export function UserEditDialog({ user }: { user: UserListItem }) {
                         <Label>Type</Label>
                         <Select
                             value={form.data.role}
-                            onValueChange={(value) =>
-                                form.setData('role', value)
-                            }
+                            onValueChange={(value) => form.setData('role', value)}
                         >
                             <SelectTrigger aria-label="Member type">
                                 <SelectValue placeholder="Select type" />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="student">Student</SelectItem>
-                                <SelectItem value="teacher">Teacher</SelectItem>
-                                <SelectItem value="librarian">
-                                    Librarian
-                                </SelectItem>
-                                <SelectItem value="admin">Admin</SelectItem>
+                                {roleOptions.map((role) => (
+                                    <SelectItem key={role} value={role}>
+                                        {roleLabels[role] ?? role}
+                                    </SelectItem>
+                                ))}
                             </SelectContent>
                         </Select>
                         {form.errors.role && (

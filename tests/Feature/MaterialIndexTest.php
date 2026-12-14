@@ -91,7 +91,7 @@ test('materials can be searched by title, author, or isbn', function () {
 test('materials can be filtered by type and copy status', function () {
     $user = User::factory()->create();
     $book = MaterialType::create(['name' => 'Book']);
-    $journal = MaterialType::create(['name' => 'Journal']);
+    $periodical = MaterialType::create(['name' => 'Periodical Reference']);
     $available = MaterialStatus::create(['name' => 'Available']);
     $borrowed = MaterialStatus::create(['name' => 'Borrowed']);
     $location = Location::create(['name' => 'Main Library']);
@@ -101,8 +101,8 @@ test('materials can be filtered by type and copy status', function () {
         'title' => 'Available Book',
     ]);
     $borrowedMaterial = Material::factory()->create([
-        'material_type_id' => $journal->id,
-        'title' => 'Borrowed Journal',
+        'material_type_id' => $periodical->id,
+        'title' => 'Borrowed Periodical',
     ]);
 
     MaterialCopy::create([
@@ -132,17 +132,17 @@ test('materials can be filtered by type and copy status', function () {
         ->get(route('materials.index', ['status' => $borrowed->id]))
         ->assertInertia(fn (Assert $page) => $page
             ->has('materials.data', 1)
-            ->where('materials.data.0.title', 'Borrowed Journal')
+            ->where('materials.data.0.title', 'Borrowed Periodical')
             ->where('filters.status', $borrowed->id)
         );
 });
 
 test('materials can be filtered by type name', function () {
     $book = MaterialType::create(['name' => 'Book']);
-    $journal = MaterialType::create(['name' => 'Journal']);
+    $periodical = MaterialType::create(['name' => 'Periodical Reference']);
 
     Material::factory()->for($book, 'materialType')->create(['title' => 'Professional Cooking']);
-    Material::factory()->for($journal, 'materialType')->create(['title' => 'Culinary Digest']);
+    Material::factory()->for($periodical, 'materialType')->create(['title' => 'Culinary Digest']);
 
     $this->actingAs(User::factory()->create())
         ->get(route('materials.index', ['type' => 'Book']))

@@ -10,7 +10,7 @@ export function MaterialCatalogRecordTab({
     material: MaterialShowData;
 }) {
     const authors = [
-        ...material.authors,
+        ...material.authors.map((author) => `${author.name} (${author.type})`),
         ...(material.editor ? [`${material.editor} (Editor)`] : []),
     ].join(', ');
 
@@ -40,14 +40,21 @@ export function MaterialCatalogRecordTab({
         { label: 'Authors', value: authors },
         { label: 'Edition', value: material.edition },
         { label: 'Publisher', value: publisher },
+        { label: 'Year', value: material.year_published },
         { label: 'Subjects', value: material.subject },
+        { label: 'Source of fund', value: material.source_of_fund },
+        { label: 'ISBN', value: material.isbn },
+        { label: 'ISSN', value: material.issn },
+        { label: 'Issue', value: material.issue_number },
+        { label: 'Volume', value: material.volume_number },
         { label: 'Pages', value: material.page_count },
         {
             label: 'Accession No.',
             value: material.copies.map((copy) => copy.accession_no).join(', '),
         },
         { label: 'Call No.', value: callNumbers },
-    ];
+        { label: 'Abstract', value: material.summary },
+    ].filter((row) => row.value !== null && row.value !== '');
 
     return (
         <section className="space-y-4">

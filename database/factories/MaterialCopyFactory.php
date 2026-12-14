@@ -20,18 +20,19 @@ class MaterialCopyFactory extends Factory
      */
     public function definition(): array
     {
+        $status = fake()->randomElement(['Available', 'Borrowed', 'Reserved', 'Library Use', 'Unavailable']);
+
         return [
             'material_id' => Material::factory(),
-            'accession_no' => fake()->unique()->bothify('ACC-####'),
-            'call_no' => fake()->bothify('?? ####'),
-            'location_id' => Location::firstOrCreate([
-                'name' => fake()->randomElement(['Main Library', 'Reserve Section', 'Archives', 'Periodicals Section']),
+            'accession_no' => fake()->unique()->bothify('ACC-#####'),
+            'call_no' => fake()->bothify('?? ###.##'),
+            'location_id' => fn () => Location::firstOrCreate([
+                'name' => fake()->randomElement(['Filipiniana', 'Foreign', 'Salesian']),
             ]),
-            'shelf_no' => fake()->boolean(30) ? fake()->bothify('Shelf-###') : null,
-            'status_id' => MaterialStatus::firstOrCreate([
-                'name' => fake()->randomElement(['Available', 'Borrowed', 'Reserved', 'Lost', 'Withdrawn']),
+            'status_id' => fn () => MaterialStatus::firstOrCreate([
+                'name' => $status,
             ]),
-            'is_borrowable' => fake()->boolean(),
+            'is_borrowable' => $status === 'Available',
         ];
     }
 }

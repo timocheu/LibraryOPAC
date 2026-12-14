@@ -25,25 +25,30 @@ class MaterialSeeder extends Seeder
         $editorRoleId = AuthorType::where('name', 'Editor')->value('id');
 
         foreach ($this->materials() as $data) {
-            $material = Material::firstOrCreate(
+            $material = Material::query()->firstOrCreate(
                 ['title' => $data['title']],
                 [
-                    'material_type_id' => MaterialType::where('name', $data['type'])->value('id'),
-                    'category_id' => MaterialCategory::where('name', $data['category'])->value('id'),
-                    'description' => $data['description'],
+                    'material_type_id' => MaterialType::query()->where('name', $data['type'])->value('id'),
+                    'category_id' => MaterialCategory::query()->where('name', $data['category'])->value('id'),
+                    'description' => $data['description'] ?? null,
                     'edition' => $data['edition'] ?? null,
                     'year_published' => $data['year_published'],
-                    'publishing_company' => $data['publishing_company'],
-                    'place_of_publication' => $data['place_of_publication'],
+                    'publishing_company' => $data['publishing_company'] ?? null,
+                    'place_of_publication' => $data['place_of_publication'] ?? null,
                     'series' => $data['series'] ?? null,
-                    'subject' => $data['subject'],
+                    'subject' => $data['subject'] ?? null,
+                    'source_of_fund' => $data['source_of_fund'] ?? null,
                     'isbn' => $data['isbn'] ?? null,
+                    'issn' => $data['issn'] ?? null,
+                    'issue_number' => $data['issue_number'] ?? null,
+                    'volume_number' => $data['volume_number'] ?? null,
+                    'summary' => $data['summary'] ?? null,
                     'page_count' => $data['page_count'] ?? null,
                 ],
             );
 
             foreach ($data['authors'] as $authorData) {
-                $author = Author::firstOrCreate([
+                $author = Author::query()->firstOrCreate([
                     'name' => $authorData['name'],
                     'type' => $authorData['type'],
                 ]);
@@ -54,7 +59,7 @@ class MaterialSeeder extends Seeder
             }
 
             if (filled($data['editor'] ?? null)) {
-                $editor = Author::firstOrCreate([
+                $editor = Author::query()->firstOrCreate([
                     'name' => $data['editor'],
                     'type' => 'Personal',
                 ]);
@@ -65,15 +70,14 @@ class MaterialSeeder extends Seeder
             }
 
             foreach ($data['copies'] as $copy) {
-                MaterialCopy::firstOrCreate(
+                MaterialCopy::query()->firstOrCreate(
                     ['accession_no' => $copy['accession_no']],
                     [
                         'material_id' => $material->id,
                         'call_no' => $data['call_no'],
-                        'location_id' => Location::where('name', $copy['location'])->value('id'),
-                        'shelf_no' => $copy['shelf_no'],
-                        'status_id' => MaterialStatus::where('name', $copy['status'])->value('id'),
-                        'is_borrowable' => $copy['is_borrowable'],
+                        'location_id' => Location::query()->where('name', $copy['location'])->value('id'),
+                        'status_id' => MaterialStatus::query()->where('name', $copy['status'])->value('id'),
+                        'is_borrowable' => strtolower((string) $copy['status']) === 'available',
                     ],
                 );
             }
@@ -98,6 +102,7 @@ class MaterialSeeder extends Seeder
                 'publishing_company' => 'Wiley',
                 'place_of_publication' => 'Hoboken, NJ',
                 'subject' => 'Cooking',
+                'source_of_fund' => 'School Fund',
                 'isbn' => '978-1-119-40499-6',
                 'page_count' => 1104,
                 'call_no' => 'TX 652',
@@ -106,157 +111,44 @@ class MaterialSeeder extends Seeder
                 ],
                 'editor' => 'Reyes, Ana',
                 'copies' => [
-                    [
-                        'accession_no' => 'MOH-2026-0001',
-                        'location' => 'Main Library',
-                        'shelf_no' => 'C-04',
-                        'status' => 'Available',
-                        'is_borrowable' => true,
-                    ],
-                    [
-                        'accession_no' => 'MOH-2026-0002',
-                        'location' => 'Reserve Section',
-                        'shelf_no' => 'R-02',
-                        'status' => 'Reserved',
-                        'is_borrowable' => true,
-                    ],
-                ],
-            ],
-            [
-                'title' => 'Introduction to Algorithms',
-                'type' => 'Book',
-                'category' => 'Textbook',
-                'description' => 'A comprehensive introduction to modern algorithms.',
-                'edition' => '4th edition',
-                'year_published' => 2022,
-                'publishing_company' => 'MIT Press',
-                'place_of_publication' => 'Cambridge, MA',
-                'subject' => 'Computer algorithms',
-                'isbn' => '978-0-262-04630-5',
-                'page_count' => 1312,
-                'call_no' => 'QA 76.6',
-                'authors' => [
-                    ['name' => 'Cormen, Thomas H.', 'type' => 'Personal'],
-                    ['name' => 'Leiserson, Charles E.', 'type' => 'Personal'],
-                    ['name' => 'Rivest, Ronald L.', 'type' => 'Personal'],
-                    ['name' => 'Stein, Clifford', 'type' => 'Personal'],
-                ],
-                'copies' => [
-                    [
-                        'accession_no' => 'MOH-2026-0003',
-                        'location' => 'Main Library',
-                        'shelf_no' => 'QA-12',
-                        'status' => 'Available',
-                        'is_borrowable' => true,
-                    ],
-                ],
-            ],
-            [
-                'title' => 'Philippine History and Government',
-                'type' => 'Book',
-                'category' => 'Non-Fiction',
-                'description' => 'Philippine history, government, and civics.',
-                'edition' => '6th edition',
-                'year_published' => 2021,
-                'publishing_company' => 'Rex Book Store',
-                'place_of_publication' => 'Manila',
-                'subject' => 'Philippine history',
-                'isbn' => '978-971-23-8267-4',
-                'page_count' => 428,
-                'call_no' => 'DS 668',
-                'authors' => [
-                    ['name' => 'Zaide, Sonia M.', 'type' => 'Personal'],
-                ],
-                'copies' => [
-                    [
-                        'accession_no' => 'MOH-2026-0004',
-                        'location' => 'Main Library',
-                        'shelf_no' => 'DS-03',
-                        'status' => 'Available',
-                        'is_borrowable' => true,
-                    ],
-                    [
-                        'accession_no' => 'MOH-2026-0005',
-                        'location' => 'Archives',
-                        'shelf_no' => 'AR-01',
-                        'status' => 'Available',
-                        'is_borrowable' => false,
-                    ],
+                    ['accession_no' => 'MOH-2026-0001', 'location' => 'Filipiniana', 'status' => 'Available'],
+                    ['accession_no' => 'MOH-2026-0002', 'location' => 'Foreign', 'status' => 'Reserved'],
                 ],
             ],
             [
                 'title' => 'Journal of Philippine Librarianship',
-                'type' => 'Journal',
+                'type' => 'Periodical Reference',
                 'category' => 'Periodical',
                 'description' => 'A peer-reviewed journal on Philippine librarianship.',
                 'year_published' => 2025,
                 'publishing_company' => 'UP School of Library and Information Studies',
                 'place_of_publication' => 'Quezon City',
-                'series' => 'Philippine Librarianship',
                 'subject' => 'Library science',
+                'source_of_fund' => 'Donation',
+                'issn' => '1234-5678',
+                'issue_number' => '2',
+                'volume_number' => '15',
                 'call_no' => 'Z 665',
                 'authors' => [
                     ['name' => 'UP School of Library and Information Studies', 'type' => 'Corporate'],
                 ],
                 'copies' => [
-                    [
-                        'accession_no' => 'MOH-2026-0006',
-                        'location' => 'Periodicals Section',
-                        'shelf_no' => 'P-07',
-                        'status' => 'Available',
-                        'is_borrowable' => false,
-                    ],
+                    ['accession_no' => 'MOH-2026-0006', 'location' => 'Salesian', 'status' => 'Library Use'],
                 ],
             ],
             [
-                'title' => 'Clean Code',
-                'type' => 'Book',
-                'category' => 'Non-Fiction',
-                'description' => 'A handbook of agile software craftsmanship.',
-                'year_published' => 2008,
-                'publishing_company' => 'Prentice Hall',
-                'place_of_publication' => 'Upper Saddle River, NJ',
-                'subject' => 'Software engineering',
-                'isbn' => '978-0-13-235088-4',
-                'page_count' => 464,
-                'call_no' => 'QA 76.76',
-                'authors' => [
-                    ['name' => 'Martin, Robert C.', 'type' => 'Personal'],
-                ],
-                'copies' => [
-                    [
-                        'accession_no' => 'MOH-2026-0007',
-                        'location' => 'Main Library',
-                        'shelf_no' => 'QA-21',
-                        'status' => 'Borrowed',
-                        'is_borrowable' => true,
-                    ],
-                ],
-            ],
-            [
-                'title' => 'AI Fundamentals',
-                'type' => 'Magazine',
+                'title' => 'AI Fundamentals Research',
+                'type' => 'Research',
                 'category' => 'Reference',
-                'description' => 'An introductory reference on artificial intelligence.',
-                'edition' => '2026 edition',
+                'summary' => 'An introductory research abstract on artificial intelligence in education.',
                 'year_published' => 2026,
-                'publishing_company' => 'Open Learning Press',
-                'place_of_publication' => 'Cebu City',
-                'subject' => 'Artificial intelligence',
-                'isbn' => '978-971-0000-01-7',
-                'page_count' => 256,
+                'source_of_fund' => 'LGU Grant',
                 'call_no' => 'Q 335',
                 'authors' => [
                     ['name' => 'Open Learning Press', 'type' => 'Corporate'],
                 ],
                 'copies' => [
-                    [
-                        'accession_no' => 'MOH-2026-0008',
-                        'location' => 'Main Library',
-                        'shelf_no' => 'QA-30',
-                        'status' => 'Available',
-                        'is_borrowable' => true,
-                    ],
+                    ['accession_no' => 'MOH-2026-0008', 'location' => 'Filipiniana', 'status' => 'Available'],
                 ],
             ],
         ];

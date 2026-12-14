@@ -29,14 +29,13 @@ function materialPayload(array $overrides = []): array
         'place_of_publication' => 'Cebu City',
         'series' => 'Kitchen Series',
         'subject' => 'Cooking',
+        'source_of_fund' => 'School Fund',
         'isbn' => '978-971-0000-00-0',
         'page_count' => 320,
         'accession_no' => 'ACC-1000',
         'call_no' => 'TX 652',
-        'location_id' => Location::create(['name' => 'Main Library'])->id,
-        'shelf_no' => 'C-04',
+        'location_id' => Location::create(['name' => 'Filipiniana'])->id,
         'status_id' => MaterialStatus::create(['name' => 'Available'])->id,
-        'is_borrowable' => true,
     ], $overrides);
 }
 
@@ -55,6 +54,7 @@ test('authenticated users can add a material with its copy and authors', functio
         ->and($material->copies)->toHaveCount(1)
         ->and($material->copies->first()->accession_no)->toBe('ACC-1000')
         ->and($material->copies->first()->is_borrowable)->toBeTrue()
+        ->and($material->source_of_fund)->toBe('School Fund')
         ->and($material->authors)->toHaveCount(3);
 
     $authorRoleId = AuthorType::where('name', 'Author')->value('id');
@@ -110,13 +110,19 @@ test('adding a material requires valid lookups and copy details', function () {
 test('accession numbers must be unique across copies', function () {
     $user = User::factory()->create();
     $payload = materialPayload();
-    MaterialCopy::factory()->create(['accession_no' => $payload['accession_no']]);
+    MaterialCopy::factory()->create([
+        'accession_no' => $payload['accession_no'],
+        'location_id' => $payload['location_id'],
+        'status_id' => $payload['status_id'],
+    ]);
+
+    $before = Material::count();
 
     $this->actingAs($user)
         ->post(route('materials.store'), $payload)
         ->assertSessionHasErrors('accession_no');
 
-    expect(Material::count())->toBe(1);
+    expect(Material::count())->toBe($before);
 });
 
 test('authors in one material must have distinct names', function () {

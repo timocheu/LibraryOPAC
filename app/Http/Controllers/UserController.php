@@ -29,6 +29,7 @@ class UserController extends Controller
                 $query->where(function (Builder $query) use ($search, $filters): void {
                     $query->where('name', 'like', $search)
                         ->orWhere('email', 'like', $search)
+                        ->orWhere('user_id', 'like', $search)
                         ->orWhere('role', 'like', $search)
                         ->orWhere('status', 'like', $search);
 
@@ -42,6 +43,7 @@ class UserController extends Controller
             ->withQueryString()
             ->through(fn (User $user): array => [
                 'id' => $user->id,
+                'user_id' => $user->user_id,
                 'name' => $user->name,
                 'email' => $user->email,
                 'email_verified_at' => $user->email_verified_at?->toDateString(),
@@ -52,6 +54,9 @@ class UserController extends Controller
         return Inertia::render('users/index', [
             'users' => $users,
             'filters' => $filters,
+            'canManageRoles' => $request->user()?->role === 'admin'
+                ? ['student', 'teacher', 'librarian', 'admin']
+                : ['student', 'teacher'],
         ]);
     }
 
@@ -82,6 +87,7 @@ class UserController extends Controller
         return Inertia::render('users/show', [
             'member' => [
                 'id' => $user->id,
+                'user_id' => $user->user_id,
                 'name' => $user->name,
                 'email' => $user->email,
                 'email_verified_at' => $user->email_verified_at?->toDateString(),

@@ -8,7 +8,7 @@ test('guests are redirected from user management', function () {
 });
 
 test('authenticated users can view the members page', function () {
-    $user = User::factory()->create(['name' => 'Jane Doe', 'role' => 'student']);
+    $user = User::factory()->create(['name' => 'Jane Doe', 'role' => 'student', 'user_id' => 'STU-001']);
 
     $this->actingAs($user)
         ->get(route('users.index'))
@@ -17,6 +17,7 @@ test('authenticated users can view the members page', function () {
             ->component('users/index')
             ->has('users.data', 1)
             ->where('users.data.0.name', 'Jane Doe')
+            ->where('users.data.0.user_id', 'STU-001')
             ->where('users.data.0.role', 'student')
             ->where('users.data.0.status', 'active')
             ->where('filters.search', '')
@@ -38,11 +39,12 @@ test('members can be searched', function () {
         );
 });
 
-test('authenticated users can register a member', function () {
-    $admin = User::factory()->create();
+test('admin can register a member', function () {
+    $admin = User::factory()->create(['role' => 'admin']);
 
     $this->actingAs($admin)
         ->post(route('users.store'), [
+            'user_id' => 'STU-100',
             'name' => 'New Member',
             'email' => 'new.member@example.com',
             'role' => 'student',
@@ -51,31 +53,33 @@ test('authenticated users can register a member', function () {
 
     $member = User::query()->where('email', 'new.member@example.com')->firstOrFail();
 
-    expect($member->name)->toBe('New Member')
+    expect($member->user_id)->toBe('STU-100')
+        ->and($member->name)->toBe('New Member')
         ->and($member->role)->toBe('student')
-        ->and($member->status)->toBe('active')
-        ->and($member->password)->not->toBe('Password123!');
+        ->and($member->status)->toBe('active');
 });
 
 test('member registration requires valid data', function () {
-    $admin = User::factory()->create();
-    User::factory()->create(['email' => 'taken@example.com']);
+    $admin = User::factory()->create(['role' => 'admin']);
+    User::factory()->create(['email' => 'taken@example.com', 'user_id' => 'TAKEN-1']);
 
     $this->actingAs($admin)
         ->post(route('users.store'), [
+            'user_id' => 'TAKEN-1',
             'name' => '',
             'email' => 'taken@example.com',
             'role' => 'invalid',
         ])
-        ->assertSessionHasErrors(['name', 'email', 'role']);
+        ->assertSessionHasErrors(['user_id', 'name', 'email', 'role']);
 });
 
-test('authenticated users can update a member', function () {
-    $admin = User::factory()->create();
-    $member = User::factory()->create(['role' => 'student']);
+test('admin can update a member', function () {
+    $admin = User::factory()->create(['role' => 'admin']);
+    $member = User::factory()->create(['role' => 'student', 'user_id' => 'STU-200']);
 
     $this->actingAs($admin)
         ->patch(route('users.update', $member), [
+            'user_id' => 'STU-201',
             'name' => 'Updated Name',
             'email' => 'updated@example.com',
             'role' => 'teacher',
@@ -84,13 +88,14 @@ test('authenticated users can update a member', function () {
 
     $member->refresh();
 
-    expect($member->name)->toBe('Updated Name')
+    expect($member->user_id)->toBe('STU-201')
+        ->and($member->name)->toBe('Updated Name')
         ->and($member->email)->toBe('updated@example.com')
         ->and($member->role)->toBe('teacher');
 });
 
 test('authenticated users can deactivate and reactivate a member', function () {
-    $admin = User::factory()->create();
+    $admin = User::factory()->create(['role' => 'admin']);
     $member = User::factory()->create(['status' => 'active']);
 
     $this->actingAs($admin)
@@ -107,8 +112,8 @@ test('authenticated users can deactivate and reactivate a member', function () {
 });
 
 test('authenticated users can view member details', function () {
-    $admin = User::factory()->create();
-    $member = User::factory()->create(['name' => 'Member One']);
+    $admin = User::factory()->create(['role' => 'admin']);
+    $member = User::factory()->create(['name' => 'Member One', 'user_id' => 'STU-999']);
 
     $this->actingAs($admin)
         ->get(route('users.show', $member))
@@ -116,7 +121,30 @@ test('authenticated users can view member details', function () {
         ->assertInertia(fn (Assert $page) => $page
             ->component('users/show')
             ->where('member.id', $member->id)
+            ->where('member.user_id', 'STU-999')
             ->where('member.name', 'Member One')
             ->has('borrowingHistory', 0)
         );
+});
+
+test('librarian can register student but cannot register admin', function () {
+    $librarian = User::factory()->create(['role' => 'librarian']);
+
+    $this->actingAs($librarian)
+        ->post(route('users.store'), [
+            'user_id' => 'STU-300',
+            'name' => 'Student User',
+            'email' => 'student.user@example.com',
+            'role' => 'student',
+        ])
+        ->assertRedirect(route('users.index'));
+
+    $this->actingAs($librarian)
+        ->post(route('users.store'), [
+            'user_id' => 'ADM-300',
+            'name' => 'Admin User',
+            'email' => 'admin.user@example.com',
+            'role' => 'admin',
+        ])
+        ->assertForbidden();
 });

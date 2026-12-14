@@ -12,7 +12,7 @@ import { send } from '@/routes/verification';
 import type { Auth } from '@/types';
 
 type PageProps = {
-    auth: Auth;
+    auth: Auth & { user: { user_id?: string | null } };
 };
 
 export default function Profile({
@@ -34,7 +34,7 @@ export default function Profile({
                 <Heading
                     variant="small"
                     title="Profile"
-                    description="Update your name and email address"
+                    description="Update your user ID, name, and email address"
                 />
 
                 <Form
@@ -46,6 +46,25 @@ export default function Profile({
                 >
                     {({ processing, errors }) => (
                         <>
+                            <div className="grid gap-2">
+                                <Label htmlFor="user_id">User ID</Label>
+
+                                <Input
+                                    id="user_id"
+                                    className="mt-1 block w-full"
+                                    defaultValue={auth.user.user_id ?? ''}
+                                    name="user_id"
+                                    required
+                                    autoComplete="username"
+                                    placeholder="Student / Teacher / Staff ID"
+                                />
+
+                                <InputError
+                                    className="mt-2"
+                                    message={errors.user_id}
+                                />
+                            </div>
+
                             <div className="grid gap-2">
                                 <Label htmlFor="name">Name</Label>
 
@@ -75,7 +94,7 @@ export default function Profile({
                                     defaultValue={auth.user.email}
                                     name="email"
                                     required
-                                    autoComplete="username"
+                                    autoComplete="email"
                                     placeholder="Email address"
                                 />
 

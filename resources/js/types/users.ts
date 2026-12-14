@@ -1,5 +1,6 @@
 export type UserListItem = {
     id: number;
+    user_id: string | null;
     name: string;
     email: string;
     email_verified_at: string | null;
@@ -31,6 +32,7 @@ export type PaginatedUsers = {
 export type UsersIndexProps = {
     users: PaginatedUsers;
     filters: UserFilters;
+    canManageRoles: string[];
 };
 
 export type MemberShowData = UserListItem;

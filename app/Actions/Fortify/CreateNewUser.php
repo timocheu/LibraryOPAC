@@ -25,6 +25,7 @@ class CreateNewUser implements CreatesNewUsers
         ])->validate();
 
         return User::create([
+            'user_id' => $input['user_id'] ?? null,
             'name' => $input['name'],
             'email' => $input['email'],
             'password' => $input['password'],

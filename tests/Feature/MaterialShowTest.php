@@ -19,7 +19,7 @@ function showableMaterial(): array
 {
     $type = MaterialType::create(['name' => 'Book']);
     $category = MaterialCategory::create(['name' => 'Textbook']);
-    $location = Location::create(['name' => 'Main Library']);
+    $location = Location::create(['name' => 'Filipiniana']);
     $status = MaterialStatus::create(['name' => 'Available']);
     $authorType = AuthorType::create(['name' => 'Author']);
     $editorType = AuthorType::create(['name' => 'Editor']);
@@ -36,6 +36,7 @@ function showableMaterial(): array
         'publishing_company' => 'Wiley',
         'place_of_publication' => 'Hoboken, NJ',
         'series' => 'Culinary Foundations',
+        'source_of_fund' => 'School Fund',
         'isbn' => '978-1-119-40499-6',
         'page_count' => 1104,
     ]);
@@ -47,7 +48,6 @@ function showableMaterial(): array
         'accession_no' => 'MOH-2026-0001',
         'call_no' => 'TX 652',
         'location_id' => $location->id,
-        'shelf_no' => 'C-04',
         'status_id' => $status->id,
         'is_borrowable' => true,
     ]);
@@ -81,13 +81,15 @@ test('authenticated users can view the material detail page', function () {
             ->where('material.subject', 'Cooking, Culinary')
             ->where('material.type', 'Book')
             ->where('material.category', 'Textbook')
-            ->where('material.authors.0', 'Dela Cruz, Juan')
+            ->where('material.authors.0.name', 'Dela Cruz, Juan')
+            ->where('material.authors.0.type', 'Personal')
             ->where('material.editor', 'Reyes, Ana')
             ->where('material.edition', '9th edition')
             ->where('material.year_published', 2023)
             ->where('material.publishing_company', 'Wiley')
             ->where('material.place_of_publication', 'Hoboken, NJ')
             ->where('material.series', 'Culinary Foundations')
+            ->where('material.source_of_fund', 'School Fund')
             ->where('material.isbn', '978-1-119-40499-6')
             ->where('material.page_count', 1104)
             ->where('material.picture_url', null)
@@ -96,8 +98,7 @@ test('authenticated users can view the material detail page', function () {
             ->where('material.copies.0.id', $copy->id)
             ->where('material.copies.0.accession_no', 'MOH-2026-0001')
             ->where('material.copies.0.call_no', 'TX 652')
-            ->where('material.copies.0.location', 'Main Library')
-            ->where('material.copies.0.shelf_no', 'C-04')
+            ->where('material.copies.0.location', 'Filipiniana')
             ->where('material.copies.0.status', 'Available')
             ->where('material.copies.0.is_borrowable', true)
         );
@@ -110,9 +111,8 @@ test('material detail page exposes every copy in order', function () {
         'material_id' => $material->id,
         'accession_no' => 'MOH-2026-0002',
         'call_no' => 'TX 653',
-        'location_id' => Location::where('name', 'Main Library')->value('id'),
-        'shelf_no' => 'C-05',
-        'status_id' => MaterialStatus::where('name', 'Available')->value('id'),
+        'location_id' => Location::where('name', 'Filipiniana')->value('id'),
+        'status_id' => MaterialStatus::where('name', 'Library Use')->value('id') ?? MaterialStatus::create(['name' => 'Library Use'])->id,
         'is_borrowable' => false,
     ]);
 
@@ -123,7 +123,6 @@ test('material detail page exposes every copy in order', function () {
             ->has('material.copies', 2)
             ->where('material.copies.1.accession_no', 'MOH-2026-0002')
             ->where('material.copies.1.call_no', 'TX 653')
-            ->where('material.copies.1.shelf_no', 'C-05')
             ->where('material.copies.1.is_borrowable', false)
         );
 });

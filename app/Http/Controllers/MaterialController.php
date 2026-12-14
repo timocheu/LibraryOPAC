@@ -68,6 +68,7 @@ class MaterialController extends Controller
                     $query
                         ->where('title', 'like', $search)
                         ->orWhere('isbn', 'like', $search)
+                        ->orWhere('issn', 'like', $search)
                         ->orWhereHas('authors', fn (Builder $query) => $query->where('name', 'like', $search));
                 });
             })
@@ -162,7 +163,10 @@ class MaterialController extends Controller
 
         $authors = $material->authors
             ->filter(fn (Author $author): bool => $author->pivot->author_type_id === $authorRoleId)
-            ->pluck('name')
+            ->map(fn (Author $author): array => [
+                'name' => $author->name,
+                'type' => $author->type,
+            ])
             ->values()
             ->all();
 
@@ -176,6 +180,7 @@ class MaterialController extends Controller
                 'title' => $material->title,
                 'description' => $material->description,
                 'subject' => $material->subject,
+                'source_of_fund' => $material->source_of_fund,
                 'type' => $material->materialType?->name,
                 'category' => $material->category?->name,
                 'authors' => $authors,
@@ -186,6 +191,10 @@ class MaterialController extends Controller
                 'place_of_publication' => $material->place_of_publication,
                 'series' => $material->series,
                 'isbn' => $material->isbn,
+                'issn' => $material->issn,
+                'issue_number' => $material->issue_number,
+                'volume_number' => $material->volume_number,
+                'summary' => $material->summary,
                 'page_count' => $material->page_count,
                 'picture_url' => $material->file_path
                     ? Storage::disk('public')->url($material->file_path)
@@ -197,7 +206,6 @@ class MaterialController extends Controller
                         'accession_no' => $copy->accession_no,
                         'call_no' => $copy->call_no,
                         'location' => $copy->location?->name,
-                        'shelf_no' => $copy->shelf_no,
                         'status' => $copy->status?->name,
                         'is_borrowable' => $copy->is_borrowable,
                     ])
@@ -224,6 +232,7 @@ class MaterialController extends Controller
             ->filter(fn (Author $author): bool => $author->pivot->author_type_id === $authorRoleId)
             ->map(fn (Author $author): array => [
                 'name' => $author->name,
+                'type' => $author->type,
             ])
             ->values()
             ->all();
@@ -249,7 +258,12 @@ class MaterialController extends Controller
                 'place_of_publication' => $material->place_of_publication,
                 'series' => $material->series,
                 'subject' => $material->subject,
+                'source_of_fund' => $material->source_of_fund,
                 'isbn' => $material->isbn,
+                'issn' => $material->issn,
+                'issue_number' => $material->issue_number,
+                'volume_number' => $material->volume_number,
+                'summary' => $material->summary,
                 'page_count' => $material->page_count,
                 'picture_url' => $material->file_path
                     ? Storage::disk('public')->url($material->file_path)
@@ -259,7 +273,6 @@ class MaterialController extends Controller
                     'accession_no' => $copy->accession_no,
                     'call_no' => $copy->call_no,
                     'location_id' => $copy->location_id,
-                    'shelf_no' => $copy->shelf_no,
                     'status_id' => $copy->status_id,
                     'is_borrowable' => $copy->is_borrowable,
                 ] : null,

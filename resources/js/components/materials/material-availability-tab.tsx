@@ -42,14 +42,10 @@ export function MaterialAvailabilityTab({
                                     <MaterialStatusBadge status={copy.status} />
                                 </div>
 
-                                <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                                <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                     <CopyDetail
                                         label="Location"
                                         value={copy.location}
-                                    />
-                                    <CopyDetail
-                                        label="Shelf"
-                                        value={copy.shelf_no}
                                     />
                                     <CopyDetail
                                         label="Call Number"

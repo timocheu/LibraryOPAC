@@ -16,8 +16,26 @@ trait ProfileValidationRules
     protected function profileRules(?int $userId = null): array
     {
         return [
+            'user_id' => $this->userIdRules($userId),
             'name' => $this->nameRules(),
             'email' => $this->emailRules($userId),
+        ];
+    }
+
+    /**
+     * Get the validation rules used to validate user IDs.
+     *
+     * @return array<int, ValidationRule|array<mixed>|string>
+     */
+    protected function userIdRules(?int $userId = null): array
+    {
+        return [
+            'required',
+            'string',
+            'max:255',
+            $userId === null
+                ? Rule::unique(User::class, 'user_id')
+                : Rule::unique(User::class, 'user_id')->ignore($userId),
         ];
     }
 

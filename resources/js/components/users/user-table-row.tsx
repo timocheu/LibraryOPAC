@@ -14,12 +14,18 @@ const roleLabels: Record<string, string> = {
     admin: 'Admin',
 };
 
-export function UserTableRow({ user }: { user: UserListItem }) {
+export function UserTableRow({
+    user,
+    canManageRoles,
+}: {
+    user: UserListItem;
+    canManageRoles: string[];
+}) {
     return (
         <tr className="border-t border-border/70 transition-colors hover:bg-secondary/40">
             <td className="px-5 py-4">
                 <span className="font-mono text-xs text-support">
-                    #{user.id}
+                    {user.user_id ?? `#${user.id}`}
                 </span>
             </td>
             <td className="px-5 py-4 font-semibold text-navy">{user.name}</td>
@@ -46,7 +52,7 @@ export function UserTableRow({ user }: { user: UserListItem }) {
                     >
                         <Link href={show.url(user.id)}>View</Link>
                     </Button>
-                    <UserEditDialog user={user} />
+                    <UserEditDialog user={user} canManageRoles={canManageRoles} />
                     <UserStatusDialog user={user} />
                 </div>
             </td>

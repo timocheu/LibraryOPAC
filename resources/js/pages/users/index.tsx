@@ -6,7 +6,7 @@ import { UsersToolbar } from '@/components/users/users-toolbar';
 import { index as usersIndex } from '@/routes/users';
 import type { UsersIndexProps } from '@/types';
 
-export default function UsersIndex({ users, filters }: UsersIndexProps) {
+export default function UsersIndex({ users, filters, canManageRoles }: UsersIndexProps) {
     return (
         <>
             <Head title="User Management" />
@@ -22,7 +22,7 @@ export default function UsersIndex({ users, filters }: UsersIndexProps) {
                     </p>
                 </div>
 
-                <UserRegisterCard />
+                <UserRegisterCard canManageRoles={canManageRoles} />
 
                 <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
                     <div className="border-b border-border p-4 md:p-5">
@@ -32,6 +32,7 @@ export default function UsersIndex({ users, filters }: UsersIndexProps) {
                     <UsersTable
                         users={users.data}
                         hasSearch={filters.search !== ''}
+                        canManageRoles={canManageRoles}
                     />
 
                     <div className="border-t border-border px-4 py-4 md:px-5">

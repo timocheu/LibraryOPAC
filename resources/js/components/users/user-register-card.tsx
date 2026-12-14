@@ -12,11 +12,23 @@ import {
 } from '@/components/ui/select';
 import { store } from '@/routes/users';
 
-export function UserRegisterCard() {
+const roleLabels: Record<string, string> = {
+    student: 'Student',
+    teacher: 'Teacher',
+    librarian: 'Librarian',
+    admin: 'Admin',
+};
+
+export function UserRegisterCard({
+    canManageRoles,
+}: {
+    canManageRoles: string[];
+}) {
     const form = useForm({
+        user_id: '',
         name: '',
         email: '',
-        role: '',
+        role: canManageRoles[0] ?? '',
     });
 
     function submit(event: FormEvent<HTMLFormElement>) {
@@ -24,7 +36,7 @@ export function UserRegisterCard() {
 
         form.post(store.url(), {
             preserveScroll: true,
-            onSuccess: () => form.reset(),
+            onSuccess: () => form.reset('user_id', 'name', 'email', 'role'),
         });
     }
 
@@ -35,13 +47,31 @@ export function UserRegisterCard() {
                     Register Member
                 </h2>
                 <p className="mt-1 text-sm text-muted-foreground">
-                    Register full name, email, and member type.
+                    Register user ID, full name, email, and member type.
                 </p>
             </div>
 
             <form onSubmit={submit} className="p-5">
-                <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                    <div className="space-y-2 xl:col-span-1">
+                <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+                    <div className="space-y-2">
+                        <Label htmlFor="member-user-id">User ID</Label>
+                        <Input
+                            id="member-user-id"
+                            value={form.data.user_id}
+                            onChange={(event) =>
+                                form.setData('user_id', event.target.value)
+                            }
+                            placeholder="Student/Teacher ID"
+                            required
+                        />
+                        {form.errors.user_id && (
+                            <p className="text-xs text-destructive">
+                                {form.errors.user_id}
+                            </p>
+                        )}
+                    </div>
+
+                    <div className="space-y-2">
                         <Label htmlFor="member-name">Full Name</Label>
                         <Input
                             id="member-name"
@@ -59,7 +89,7 @@ export function UserRegisterCard() {
                         )}
                     </div>
 
-                    <div className="space-y-2 xl:col-span-1">
+                    <div className="space-y-2">
                         <Label htmlFor="member-email">Email</Label>
                         <Input
                             id="member-email"
@@ -78,7 +108,7 @@ export function UserRegisterCard() {
                         )}
                     </div>
 
-                    <div className="space-y-2 xl:col-span-1">
+                    <div className="space-y-2">
                         <Label>Type</Label>
                         <Select
                             value={form.data.role}
@@ -90,12 +120,11 @@ export function UserRegisterCard() {
                                 <SelectValue placeholder="Select type" />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="student">Student</SelectItem>
-                                <SelectItem value="teacher">Teacher</SelectItem>
-                                <SelectItem value="librarian">
-                                    Librarian
-                                </SelectItem>
-                                <SelectItem value="admin">Admin</SelectItem>
+                                {canManageRoles.map((role) => (
+                                    <SelectItem key={role} value={role}>
+                                        {roleLabels[role] ?? role}
+                                    </SelectItem>
+                                ))}
                             </SelectContent>
                         </Select>
                         {form.errors.role && (

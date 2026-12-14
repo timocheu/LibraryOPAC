@@ -14,7 +14,23 @@ class UpdateUserRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        $actor = $this->user();
+
+        if (! $actor) {
+            return false;
+        }
+
+        $role = (string) $this->input('role');
+
+        if ($actor->role === 'admin') {
+            return true;
+        }
+
+        if ($actor->role === 'librarian') {
+            return in_array($role, ['student', 'teacher'], true);
+        }
+
+        return false;
     }
 
     /**
@@ -25,8 +41,18 @@ class UpdateUserRequest extends FormRequest
     public function rules(): array
     {
         $user = $this->route('user');
+        $actor = $this->user();
+        $allowedRoles = $actor?->role === 'admin'
+            ? ['student', 'teacher', 'librarian', 'admin']
+            : ['student', 'teacher'];
 
         return [
+            'user_id' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('users', 'user_id')->ignore($user instanceof User ? $user->id : $user),
+            ],
             'name' => ['required', 'string', 'max:255'],
             'email' => [
                 'required',
@@ -35,7 +61,7 @@ class UpdateUserRequest extends FormRequest
                 'max:255',
                 Rule::unique('users', 'email')->ignore($user instanceof User ? $user->id : $user),
             ],
-            'role' => ['required', 'string', Rule::in(['student', 'teacher', 'librarian', 'admin'])],
+            'role' => ['required', 'string', Rule::in($allowedRoles)],
         ];
     }
 }

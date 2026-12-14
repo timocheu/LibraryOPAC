@@ -18,6 +18,7 @@ test('profile information can be updated', function () {
     $response = $this
         ->actingAs($user)
         ->patch(route('profile.update'), [
+            'user_id' => 'NEW-0001',
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
@@ -28,6 +29,7 @@ test('profile information can be updated', function () {
 
     $user->refresh();
 
+    expect($user->user_id)->toBe('NEW-0001');
     expect($user->name)->toBe('Test User');
     expect($user->email)->toBe('test@example.com');
     expect($user->email_verified_at)->toBeNull();
@@ -39,6 +41,7 @@ test('email verification status is unchanged when the email address is unchanged
     $response = $this
         ->actingAs($user)
         ->patch(route('profile.update'), [
+            'user_id' => $user->user_id,
             'name' => 'Test User',
             'email' => $user->email,
         ]);

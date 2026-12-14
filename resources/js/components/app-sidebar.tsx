@@ -1,16 +1,5 @@
 import { Link } from '@inertiajs/react';
-import {
-    LibraryBig,
-    Book,
-    BookUser,
-    BookOpen,
-    LayoutGrid,
-    Search,
-    School,
-    Users,
-} from 'lucide-react';
-import AppLogo from '@/components/app-logo';
-import { NavFooter } from '@/components/nav-footer';
+import { BookOpen, Folder, LayoutGrid, Users } from 'lucide-react';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
 import {
@@ -26,6 +15,7 @@ import { dashboard } from '@/routes';
 import { index as materialsIndex } from '@/routes/materials';
 import { index as usersIndex } from '@/routes/users';
 import type { NavItem } from '@/types';
+import AppLogo from './app-logo';
 
 const mainNavItems: NavItem[] = [
     {
@@ -34,39 +24,27 @@ const mainNavItems: NavItem[] = [
         icon: LayoutGrid,
     },
     {
-        title: 'Search',
-        href: '#',
-        icon: Search,
-    },
-    {
-        title: 'Attendance',
-        href: '#',
-        icon: BookUser,
-    },
-    {
         title: 'Material',
         href: materialsIndex(),
-        icon: LibraryBig,
+        icon: BookOpen,
         items: [
-            { title: 'All materials', href: materialsIndex() },
+            {
+                title: 'All materials',
+                href: materialsIndex(),
+            },
             {
                 title: 'Books',
                 href: materialsIndex({ query: { type: 'Book' } }),
             },
             {
-                title: 'Journals',
-                href: materialsIndex({ query: { type: 'Journal' } }),
+                title: 'Periodical Reference',
+                href: materialsIndex({ query: { type: 'Periodical Reference' } }),
             },
             {
-                title: 'Magazines',
-                href: materialsIndex({ query: { type: 'Magazine' } }),
+                title: 'Research',
+                href: materialsIndex({ query: { type: 'Research' } }),
             },
         ],
-    },
-    {
-        title: 'Course Material',
-        href: '#',
-        icon: Book,
     },
     {
         title: 'User Management',
@@ -77,14 +55,9 @@ const mainNavItems: NavItem[] = [
 
 const footerNavItems: NavItem[] = [
     {
-        title: 'Mary Our Help',
-        href: 'https://maryourhelp-cebu.edu.ph/',
-        icon: School,
-    },
-    {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#react',
-        icon: BookOpen,
+        title: 'Repository',
+        href: 'https://github.com/laravel/react-starter-kit',
+        icon: Folder,
     },
 ];
 
@@ -108,7 +81,6 @@ export function AppSidebar() {
             </SidebarContent>
 
             <SidebarFooter>
-                <NavFooter items={footerNavItems} className="mt-auto" />
                 <NavUser />
             </SidebarFooter>
         </Sidebar>

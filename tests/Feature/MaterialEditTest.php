@@ -20,7 +20,7 @@ function editableMaterial(): array
 {
     $type = MaterialType::create(['name' => 'Book']);
     $category = MaterialCategory::create(['name' => 'Textbook']);
-    $location = Location::create(['name' => 'Main Library']);
+    $location = Location::create(['name' => 'Filipiniana']);
     $status = MaterialStatus::create(['name' => 'Available']);
     $authorType = AuthorType::create(['name' => 'Author']);
     $editorType = AuthorType::create(['name' => 'Editor']);
@@ -37,7 +37,6 @@ function editableMaterial(): array
         'accession_no' => 'ACC-1000',
         'call_no' => 'TX 652',
         'location_id' => $location->id,
-        'shelf_no' => 'C-04',
         'status_id' => $status->id,
         'is_borrowable' => true,
     ]);
@@ -71,7 +70,7 @@ function updateMaterialPayload(Material $material, array $overrides = []): array
         'title' => 'Updated Cooking Guide',
         'description' => null,
         'authors' => [
-            ['name' => 'Dela Cruz, Juan'],
+            ['type' => 'Personal', 'name' => 'Dela Cruz, Juan'],
         ],
         'editor' => null,
         'edition' => null,
@@ -80,14 +79,17 @@ function updateMaterialPayload(Material $material, array $overrides = []): array
         'place_of_publication' => null,
         'series' => null,
         'subject' => null,
+        'source_of_fund' => null,
         'isbn' => null,
+        'issn' => null,
+        'issue_number' => null,
+        'volume_number' => null,
+        'summary' => null,
         'page_count' => null,
         'accession_no' => $copy->accession_no,
         'call_no' => 'TX 652',
         'location_id' => $copy->location_id,
-        'shelf_no' => null,
         'status_id' => $copy->status_id,
-        'is_borrowable' => false,
     ], $overrides);
 }
 
@@ -103,7 +105,7 @@ test('authenticated users can view the edit material page', function () {
             ->where('material.title', 'Professional Cooking')
             ->where('material.material_type_id', $type->id)
             ->where('material.authors.0.name', 'Dela Cruz, Juan')
-            ->missing('material.authors.0.type')
+            ->where('material.authors.0.type', 'Personal')
             ->where('material.editor', 'Reyes, Ana')
             ->where('material.copy.accession_no', 'ACC-1000')
             ->where('material.copy.call_no', 'TX 652')
@@ -121,10 +123,11 @@ test('authenticated users can update a material and its copy', function () {
     $this->actingAs(User::factory()->create())
         ->put(route('materials.update', $material), updateMaterialPayload($material, [
             'authors' => [
-                ['name' => 'Santos, Maria'],
-                ['name' => 'Acme Press'],
+                ['type' => 'Personal', 'name' => 'Santos, Maria'],
+                ['type' => 'Corporate', 'name' => 'Acme Press'],
             ],
             'editor' => 'Reyes, Ana',
+            'source_of_fund' => 'Donation',
         ]))
         ->assertRedirect(route('materials.index'));
 
@@ -134,7 +137,8 @@ test('authenticated users can update a material and its copy', function () {
         ->and($material->year_published)->toBe(2024)
         ->and($material->copies)->toHaveCount(1)
         ->and($material->copies->first()->accession_no)->toBe('ACC-1000')
-        ->and($material->copies->first()->is_borrowable)->toBeFalse()
+        ->and($material->copies->first()->is_borrowable)->toBeTrue()
+        ->and($material->source_of_fund)->toBe('Donation')
         ->and($material->authors->pluck('name')->all())
         ->toContain('Santos, Maria', 'Acme Press', 'Reyes, Ana')
         ->not->toContain('Dela Cruz, Juan');

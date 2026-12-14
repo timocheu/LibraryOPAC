@@ -29,16 +29,19 @@ use Illuminate\Support\Carbon;
  * @property string|null $subject
  * @property string|null $isbn
  * @property int|null $page_count
+ * @property string|null $page_size
  * @property string|null $dimensions
  * @property string|null $issue_number
  * @property string|null $volume_number
  * @property string|null $source_title
  * @property string|null $issn
+ * @property string|null $source_of_fund
+ * @property string|null $abstract
  * @property string|null $file_path
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['material_type_id', 'category_id', 'title', 'description', 'edition', 'year_published', 'publication_month', 'publishing_company', 'place_of_publication', 'series', 'isbn', 'issn', 'page_count', 'dimensions', 'issue_number', 'volume_number', 'source_title', 'subject', 'notes', 'summary', 'file_path'])]
+#[Fillable(['material_type_id', 'category_id', 'title', 'description', 'edition', 'year_published', 'publication_month', 'publishing_company', 'place_of_publication', 'series', 'isbn', 'issn', 'page_count', 'page_size', 'dimensions', 'issue_number', 'volume_number', 'source_title', 'subject', 'source_of_fund', 'notes', 'summary', 'abstract', 'file_path'])]
 #[Hidden(['file_path'])]
 class Material extends Model
 {

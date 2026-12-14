@@ -33,13 +33,16 @@ class CreateMaterial
                 'place_of_publication' => $data['place_of_publication'] ?? null,
                 'series' => $data['series'] ?? null,
                 'subject' => $data['subject'] ?? null,
+                'source_of_fund' => $data['source_of_fund'] ?? null,
                 'isbn' => $data['isbn'] ?? null,
                 'issn' => $data['issn'] ?? null,
                 'issue_number' => $data['issue_number'] ?? null,
                 'volume_number' => $data['volume_number'] ?? null,
                 'summary' => $data['summary'] ?? null,
+                'abstract' => $data['abstract'] ?? null,
                 'notes' => $data['notes'] ?? null,
                 'page_count' => $data['page_count'] ?? null,
+                'page_size' => $data['page_size'] ?? null,
                 'dimensions' => $data['dimensions'] ?? null,
                 'file_path' => $picture instanceof UploadedFile
                     ? $picture->store('materials', 'public')

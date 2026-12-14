@@ -25,12 +25,15 @@ return new class extends Migration
             $table->string('isbn')->nullable()->index();
             $table->string('issn')->nullable()->index();
             $table->unsignedInteger('page_count')->nullable();
+            $table->string('page_size')->nullable();
             $table->string('issue_number')->nullable();
             $table->string('volume_number')->nullable();
             $table->string('source_title')->nullable();
             $table->string('subject')->nullable();
+            $table->string('source_of_fund')->nullable();
             $table->text('notes')->nullable();
             $table->text('summary')->nullable();
+            $table->text('abstract')->nullable();
             $table->string('file_path')->nullable();
             $table->timestamps();
             $table->index('material_type_id');

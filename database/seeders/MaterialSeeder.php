@@ -118,7 +118,7 @@ class MaterialSeeder extends Seeder
             [
                 'title' => 'Journal of Philippine Librarianship',
                 'type' => 'Periodical Reference',
-                'category' => 'Periodical',
+                'category' => 'Journals',
                 'description' => 'A peer-reviewed journal on Philippine librarianship.',
                 'year_published' => 2025,
                 'publishing_company' => 'UP School of Library and Information Studies',

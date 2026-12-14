@@ -20,16 +20,11 @@ import type {
     MaterialFormOption,
 } from '@/types';
 
-const toOptions = (values: string[]): MaterialFormOption[] =>
-    values.map((value) => ({ value, label: value }));
-
 const lookupOptions = (lookups: MaterialFilterOption[]): MaterialFormOption[] =>
     lookups.map((lookup) => ({
         value: String(lookup.id),
         label: lookup.name,
     }));
-
-const authorTypeOptions = toOptions(['Personal', 'Corporate']);
 
 function singularTypeLabel(name: string): string {
     if (name.endsWith('s')) {
@@ -39,13 +34,6 @@ function singularTypeLabel(name: string): string {
     return name;
 }
 
-function pluralizeTypeName(name: string): string {
-    if (name.endsWith('s')) {
-        return name;
-    }
-
-    return `${name}s`;
-}
 
 export default function CreateMaterial({
     types,
@@ -60,7 +48,7 @@ export default function CreateMaterial({
             category_id: '',
             title: '',
             description: '',
-            authors: [{ type: '', name: '' }],
+            authors: [{ name: '' }],
             editor: '',
             edition: '',
             year_published: '',
@@ -209,8 +197,7 @@ export default function CreateMaterial({
                                 />
                                 <MaterialAuthorFields
                                     authors={data.authors}
-                                    options={authorTypeOptions}
-                                    onChange={(authors) =>
+                                        onChange={(authors) =>
                                         setData('authors', authors)
                                     }
                                     errors={errors}

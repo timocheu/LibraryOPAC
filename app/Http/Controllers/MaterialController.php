@@ -223,7 +223,6 @@ class MaterialController extends Controller
         $authors = $material->authors
             ->filter(fn (Author $author): bool => $author->pivot->author_type_id === $authorRoleId)
             ->map(fn (Author $author): array => [
-                'type' => $author->type,
                 'name' => $author->name,
             ])
             ->values()

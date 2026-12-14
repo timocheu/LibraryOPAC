@@ -3,6 +3,7 @@ import { ArrowLeft } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { MaterialAuthorFields } from '@/components/materials/material-author-fields';
 import { MaterialBorrowableToggle } from '@/components/materials/material-borrowable-toggle';
+import { MaterialDeleteDialog } from '@/components/materials/material-delete-dialog';
 import { MaterialFormActions } from '@/components/materials/material-form-actions';
 import { MaterialFormField } from '@/components/materials/material-form-field';
 import { MaterialFormSection } from '@/components/materials/material-form-section';
@@ -19,16 +20,11 @@ import type {
     MaterialFormOption,
 } from '@/types';
 
-const toOptions = (values: string[]): MaterialFormOption[] =>
-    values.map((value) => ({ value, label: value }));
-
 const lookupOptions = (lookups: MaterialFilterOption[]): MaterialFormOption[] =>
     lookups.map((lookup) => ({
         value: String(lookup.id),
         label: lookup.name,
     }));
-
-const authorTypeOptions = toOptions(['Personal', 'Corporate']);
 
 function formDataFromMaterial(material: MaterialEditData): MaterialFormData {
     const copy = material.copy;
@@ -38,12 +34,7 @@ function formDataFromMaterial(material: MaterialEditData): MaterialFormData {
         category_id: String(material.category_id),
         title: material.title,
         description: material.description ?? '',
-        authors: material.authors.length
-            ? material.authors.map((author) => ({
-                  type: author.type,
-                  name: author.name,
-              }))
-            : [{ type: '', name: '' }],
+        authors: material.authors,
         editor: material.editor ?? '',
         edition: material.edition ?? '',
         year_published: material.year_published
@@ -164,13 +155,12 @@ export default function EditMaterial({
                                     error={errors.description}
                                 />
                                 <MaterialAuthorFields
-                                    authors={data.authors}
-                                    options={authorTypeOptions}
-                                    onChange={(authors) =>
-                                        setData('authors', authors)
-                                    }
-                                    errors={errors}
-                                />
+                                authors={data.authors}
+                                onChange={(authors) =>
+                                    setData('authors', authors)
+                                }
+                                errors={errors}
+                            />
                                 <MaterialFormField
                                     label="Editor"
                                     placeholder="Editor name, if no author"
@@ -350,6 +340,21 @@ export default function EditMaterial({
                             onCancel={() => router.visit(materialsIndex.url())}
                         />
                     </form>
+
+                    <div className="mt-6 flex items-center justify-between gap-4 rounded-xl border border-destructive/20 bg-destructive/5 p-4">
+                        <div>
+                            <p className="text-sm font-semibold text-navy">
+                                Delete material
+                            </p>
+                            <p className="mt-1 text-xs text-muted-foreground">
+                                Permanently removes this material and its copies.
+                            </p>
+                        </div>
+                        <MaterialDeleteDialog
+                            material={{ id: material.id, title: material.title }}
+                            triggerClassName="border-destructive/30 text-destructive hover:bg-destructive/10 hover:text-destructive"
+                        />
+                    </div>
                 </main>
             </div>
         </div>

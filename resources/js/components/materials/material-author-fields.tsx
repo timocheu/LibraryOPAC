@@ -1,28 +1,26 @@
 import { Plus, X } from 'lucide-react';
 import { MaterialFormField } from '@/components/materials/material-form-field';
-import type { MaterialAuthorEntry, MaterialFormOption } from '@/types';
+import type { MaterialAuthorEntry } from '@/types';
 
 export function MaterialAuthorFields({
     authors,
-    options,
     onChange,
     errors = {},
 }: {
     authors: MaterialAuthorEntry[];
-    options: MaterialFormOption[];
     onChange: (authors: MaterialAuthorEntry[]) => void;
     errors?: Partial<Record<string, string>>;
 }) {
-    function updateAuthor(index: number, patch: Partial<MaterialAuthorEntry>) {
+    function updateAuthor(index: number, name: string) {
         onChange(
             authors.map((author, authorIndex) =>
-                authorIndex === index ? { ...author, ...patch } : author,
+                authorIndex === index ? { ...author, name } : author,
             ),
         );
     }
 
     function addAuthor() {
-        onChange([...authors, { type: '', name: '' }]);
+        onChange([...authors, { name: '' }]);
     }
 
     function removeAuthor(index: number) {
@@ -31,51 +29,48 @@ export function MaterialAuthorFields({
 
     return (
         <div className="ils-author-list ils-wide">
-            {authors.map((author, index) => (
-                <div className="ils-author-row" key={index}>
-                    <MaterialFormField
-                        label={index === 0 ? 'Author type' : 'Type'}
-                        placeholder="Select author type"
-                        required
-                        name={`authors.${index}.type`}
-                        value={author.type}
-                        onChange={(value) =>
-                            updateAuthor(index, { type: value })
-                        }
-                        options={options}
-                        error={errors[`authors.${index}.type`]}
-                    />
-                    <MaterialFormField
-                        label={index === 0 ? 'Author name' : 'Name'}
-                        placeholder="Surname, first name or organization"
-                        required
-                        name={`authors.${index}.name`}
-                        value={author.name}
-                        onChange={(value) =>
-                            updateAuthor(index, { name: value })
-                        }
-                        error={errors[`authors.${index}.name`]}
-                    />
-                    {authors.length > 1 && (
+            {authors.length === 0 ? (
+                <div className="rounded-md border border-dashed border-border/80 px-4 py-3 text-sm text-muted-foreground">
+                    No authors added.{' '}
+                    <button
+                        type="button"
+                        className="font-medium text-navy underline-offset-2 hover:underline"
+                        onClick={addAuthor}
+                    >
+                        Add author
+                    </button>
+                </div>
+            ) : (
+                authors.map((author, index) => (
+                    <div className="ils-author-row" key={index}>
+                        <MaterialFormField
+                            label={index === 0 ? 'Author' : `Author ${index + 1}`}
+                            name={`authors.${index}.name`}
+                            placeholder="Surname, Firstname"
+                            value={author.name}
+                            onChange={(value) => updateAuthor(index, value)}
+                            error={errors[`authors.${index}.name`]}
+                            className="mb-0 min-w-0 flex-1"
+                        />
+
                         <button
-                            className="ils-author-remove"
                             type="button"
+                            className="ils-icon-action"
                             onClick={() => removeAuthor(index)}
                             aria-label={`Remove author ${index + 1}`}
-                            title="Remove author"
                         >
-                            <X aria-hidden="true" />
+                            <X className="size-3.5" />
                         </button>
-                    )}
-                </div>
-            ))}
+                    </div>
+                ))
+            )}
 
             <button
-                className="ils-author-add"
                 type="button"
+                className="ils-add-author"
                 onClick={addAuthor}
             >
-                <Plus aria-hidden="true" />
+                <Plus className="size-3.5" />
                 Add another author
             </button>
         </div>

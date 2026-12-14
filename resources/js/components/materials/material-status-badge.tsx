@@ -7,6 +7,8 @@ const statusStyles: Record<string, string> = {
     reserved: 'border-navy/20 bg-navy/10 text-navy',
     damaged: 'border-destructive/20 bg-destructive/10 text-destructive',
     lost: 'border-destructive/20 bg-destructive/10 text-destructive',
+    archived: 'border-border bg-secondary text-muted-foreground',
+    unavailable: 'border-slate-300 bg-slate-100 text-slate-700',
     withdrawn: 'border-border bg-secondary text-muted-foreground',
 };
 

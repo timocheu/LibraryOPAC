@@ -11,6 +11,7 @@ const roleLabels: Record<string, string> = {
     student: 'Student',
     teacher: 'Teacher',
     librarian: 'Librarian',
+    admin: 'Admin',
 };
 
 export function UserTableRow({ user }: { user: UserListItem }) {

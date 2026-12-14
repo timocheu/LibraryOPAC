@@ -35,24 +35,13 @@ export function UserRegisterCard() {
                     Register Member
                 </h2>
                 <p className="mt-1 text-sm text-muted-foreground">
-                    Register ID, full name, email, and member type.
+                    Register full name, email, and member type.
                 </p>
             </div>
 
             <form onSubmit={submit} className="p-5">
-                <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
-                    <div className="space-y-2">
-                        <Label htmlFor="member-id">ID number</Label>
-                        <Input
-                            id="member-id"
-                            value="Auto-assigned"
-                            readOnly
-                            disabled
-                            className="bg-secondary/50"
-                        />
-                    </div>
-
-                    <div className="space-y-2">
+                <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+                    <div className="space-y-2 xl:col-span-1">
                         <Label htmlFor="member-name">Full Name</Label>
                         <Input
                             id="member-name"
@@ -70,7 +59,7 @@ export function UserRegisterCard() {
                         )}
                     </div>
 
-                    <div className="space-y-2">
+                    <div className="space-y-2 xl:col-span-1">
                         <Label htmlFor="member-email">Email</Label>
                         <Input
                             id="member-email"
@@ -89,7 +78,7 @@ export function UserRegisterCard() {
                         )}
                     </div>
 
-                    <div className="space-y-2">
+                    <div className="space-y-2 xl:col-span-1">
                         <Label>Type</Label>
                         <Select
                             value={form.data.role}
@@ -106,6 +95,7 @@ export function UserRegisterCard() {
                                 <SelectItem value="librarian">
                                     Librarian
                                 </SelectItem>
+                                <SelectItem value="admin">Admin</SelectItem>
                             </SelectContent>
                         </Select>
                         {form.errors.role && (

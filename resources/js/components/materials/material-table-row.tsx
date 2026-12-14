@@ -2,7 +2,6 @@ import { Link } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
 import { edit, show } from '@/routes/materials';
 import type { MaterialListItem } from '@/types';
-import { MaterialDeleteDialog } from './material-delete-dialog';
 import { MaterialStatusBadge } from './material-status-badge';
 
 export function MaterialTableRow({ material }: { material: MaterialListItem }) {
@@ -53,7 +52,6 @@ export function MaterialTableRow({ material }: { material: MaterialListItem }) {
                     >
                         <Link href={edit.url(material.id)}>Edit</Link>
                     </Button>
-                    <MaterialDeleteDialog material={material} />
                 </div>
             </td>
         </tr>

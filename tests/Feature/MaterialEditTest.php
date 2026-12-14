@@ -71,7 +71,7 @@ function updateMaterialPayload(Material $material, array $overrides = []): array
         'title' => 'Updated Cooking Guide',
         'description' => null,
         'authors' => [
-            ['type' => 'Personal', 'name' => 'Dela Cruz, Juan'],
+            ['name' => 'Dela Cruz, Juan'],
         ],
         'editor' => null,
         'edition' => null,
@@ -103,7 +103,7 @@ test('authenticated users can view the edit material page', function () {
             ->where('material.title', 'Professional Cooking')
             ->where('material.material_type_id', $type->id)
             ->where('material.authors.0.name', 'Dela Cruz, Juan')
-            ->where('material.authors.0.type', 'Personal')
+            ->missing('material.authors.0.type')
             ->where('material.editor', 'Reyes, Ana')
             ->where('material.copy.accession_no', 'ACC-1000')
             ->where('material.copy.call_no', 'TX 652')
@@ -121,8 +121,8 @@ test('authenticated users can update a material and its copy', function () {
     $this->actingAs(User::factory()->create())
         ->put(route('materials.update', $material), updateMaterialPayload($material, [
             'authors' => [
-                ['type' => 'Personal', 'name' => 'Santos, Maria'],
-                ['type' => 'Corporate', 'name' => 'Acme Press'],
+                ['name' => 'Santos, Maria'],
+                ['name' => 'Acme Press'],
             ],
             'editor' => 'Reyes, Ana',
         ]))
@@ -246,7 +246,7 @@ test('guests cannot edit update or delete materials', function () {
     $this->assertDatabaseHas('materials', ['id' => $material->id]);
 });
 
-test('material index rows expose edit and delete actions', function () {
+test('material index rows expose edit action and edit page exposes delete confirmation', function () {
     $row = file_get_contents(resource_path('js/components/materials/material-table-row.tsx'));
     $dialog = file_get_contents(resource_path('js/components/materials/material-delete-dialog.tsx'));
     $editPage = file_get_contents(resource_path('js/pages/materials/edit.tsx'));
@@ -255,7 +255,11 @@ test('material index rows expose edit and delete actions', function () {
 
     expect($row)
         ->toContain('edit.url(material.id)')
-        ->toContain('MaterialDeleteDialog');
+        ->not->toContain('MaterialDeleteDialog');
+
+    expect($editPage)
+        ->toContain('MaterialDeleteDialog')
+        ->toContain('Delete material');
 
     expect($dialog)
         ->toContain('destroy.url(material.id)')

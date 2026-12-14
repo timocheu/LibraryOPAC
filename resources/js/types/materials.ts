@@ -22,7 +22,6 @@ export type MaterialFormOption = {
 };
 
 export type MaterialAuthorEntry = {
-    type: string;
     name: string;
 };
 
@@ -59,7 +58,6 @@ export type MaterialCreateProps = {
 };
 
 export type MaterialEditAuthor = {
-    type: string;
     name: string;
 };
 

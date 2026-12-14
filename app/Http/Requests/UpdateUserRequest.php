@@ -35,7 +35,7 @@ class UpdateUserRequest extends FormRequest
                 'max:255',
                 Rule::unique('users', 'email')->ignore($user instanceof User ? $user->id : $user),
             ],
-            'role' => ['required', 'string', Rule::in(['student', 'teacher', 'librarian'])],
+            'role' => ['required', 'string', Rule::in(['student', 'teacher', 'librarian', 'admin'])],
         ];
     }
 }

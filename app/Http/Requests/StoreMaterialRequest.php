@@ -29,9 +29,8 @@ class StoreMaterialRequest extends FormRequest
             'category_id' => ['required', 'integer', Rule::exists('material_categories', 'id')],
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
-            'authors' => ['required', 'array', 'min:1'],
-            'authors.*.type' => ['required', 'string', 'in:Personal,Corporate'],
-            'authors.*.name' => ['required', 'string', 'max:255', 'distinct'],
+            'authors' => ['nullable', 'array'],
+            'authors.*.name' => ['nullable', 'string', 'max:255', 'distinct'],
             'editor' => ['nullable', 'string', 'max:255'],
             'edition' => ['nullable', 'string', 'max:255'],
             'year_published' => ['nullable', 'integer', 'between:1000,'.now()->year],
@@ -66,9 +65,9 @@ class StoreMaterialRequest extends FormRequest
     {
         $authors = collect($this->input('authors', []))
             ->map(fn (mixed $author): array => [
-                'type' => is_array($author) ? ($author['type'] ?? null) : null,
-                'name' => is_array($author) ? trim((string) ($author['name'] ?? '')) : '',
+                'name' => is_array($author) ? trim((string) ($author['name'] ?? '')) : trim((string) $author),
             ])
+            ->filter(fn (array $author): bool => $author['name'] !== '')
             ->values()
             ->all();
 

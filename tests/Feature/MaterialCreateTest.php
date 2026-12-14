@@ -47,16 +47,16 @@ test('create material page accepts a selected type', function () {
         );
 });
 
-test('create material form offers repeatable personal and corporate authors', function () {
+test('create material form offers repeatable name-only authors', function () {
     $page = file_get_contents(resource_path('js/pages/materials/create.tsx'));
     $authors = file_get_contents(resource_path('js/components/materials/material-author-fields.tsx'));
 
     expect($page)
-        ->toContain("toOptions(['Personal', 'Corporate'])")
-        ->toContain('MaterialAuthorFields');
+        ->toContain('MaterialAuthorFields')
+        ->not->toContain('authorTypeOptions');
 
     expect($authors)
         ->toContain('Add another author')
         ->toContain('Remove author')
-        ->toContain('authors.length > 1');
+        ->not->toContain('Author type');
 });

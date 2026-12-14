@@ -62,7 +62,7 @@ class UserController extends Controller
     {
         User::create([
             ...$request->validated(),
-            'password' => 'Password123!',
+            'password' => '123',
             'status' => 'active',
         ]);
 

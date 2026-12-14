@@ -1,8 +1,34 @@
 import { Link } from '@inertiajs/react';
-import { Plus } from 'lucide-react';
+import { BookOpen, Newspaper, Plus, ScrollText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from '@/components/ui/dialog';
 import { create } from '@/routes/materials';
 import type { MaterialFilterOption } from '@/types';
+
+const materialTypeOptions = [
+    {
+        name: 'Book',
+        description: 'Textbooks, manuals, and references.',
+        icon: BookOpen,
+    },
+    {
+        name: 'Magazine',
+        description: 'Periodicals and issues.',
+        icon: Newspaper,
+    },
+    {
+        name: 'Journal',
+        description: 'Research and academic journals.',
+        icon: ScrollText,
+    },
+] as const;
 
 export function MaterialsPageHeader({
     title,
@@ -29,12 +55,60 @@ export function MaterialsPageHeader({
                 </p>
             </div>
 
-            <Button asChild size="lg" className="w-full sm:w-auto">
-                <Link href={createHref}>
-                    <Plus />
-                    {actionLabel}
-                </Link>
-            </Button>
+            {activeType ? (
+                <Button asChild size="lg" className="w-full sm:w-auto">
+                    <Link href={createHref}>
+                        <Plus />
+                        {actionLabel}
+                    </Link>
+                </Button>
+            ) : (
+                <Dialog>
+                    <DialogTrigger asChild>
+                        <Button size="lg" className="w-full sm:w-auto">
+                            <Plus />
+                            {actionLabel}
+                        </Button>
+                    </DialogTrigger>
+                    <DialogContent className="sm:max-w-xl">
+                        <DialogHeader>
+                            <DialogTitle>Add new material</DialogTitle>
+                            <DialogDescription>
+                                Select the type of material to add to the
+                                catalog.
+                            </DialogDescription>
+                        </DialogHeader>
+
+                        <div className="grid gap-3">
+                            {materialTypeOptions.map((option) => {
+                                const Icon = option.icon;
+
+                                return (
+                                    <Link
+                                        key={option.name}
+                                        href={create({
+                                            query: { type: option.name },
+                                        })}
+                                        className="flex items-center gap-4 rounded-xl border border-border bg-card p-4 text-left transition-colors hover:border-brand-amber/60 hover:bg-secondary/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                                    >
+                                        <div className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-navy/5 text-navy">
+                                            <Icon className="size-5" />
+                                        </div>
+                                        <div className="min-w-0">
+                                            <p className="font-semibold text-navy">
+                                                {option.name}
+                                            </p>
+                                            <p className="mt-1 text-sm text-muted-foreground">
+                                                {option.description}
+                                            </p>
+                                        </div>
+                                    </Link>
+                                );
+                            })}
+                        </div>
+                    </DialogContent>
+                </Dialog>
+            )}
         </div>
     );
 }

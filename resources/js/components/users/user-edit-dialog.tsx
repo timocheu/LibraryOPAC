@@ -130,6 +130,7 @@ export function UserEditDialog({ user }: { user: UserListItem }) {
                                 <SelectItem value="librarian">
                                     Librarian
                                 </SelectItem>
+                                <SelectItem value="admin">Admin</SelectItem>
                             </SelectContent>
                         </Select>
                         {form.errors.role && (

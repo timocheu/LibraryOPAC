@@ -11,12 +11,17 @@ import {
     DialogTrigger,
 } from '@/components/ui/dialog';
 import { destroy } from '@/routes/materials';
-import type { MaterialListItem } from '@/types';
+type DeletableMaterial = {
+    id: number;
+    title: string;
+};
 
 export function MaterialDeleteDialog({
     material,
+    triggerClassName,
 }: {
-    material: MaterialListItem;
+    material: DeletableMaterial;
+    triggerClassName?: string;
 }) {
     const [open, setOpen] = useState(false);
     const [processing, setProcessing] = useState(false);
@@ -37,7 +42,7 @@ export function MaterialDeleteDialog({
                     type="button"
                     variant="ghost"
                     size="sm"
-                    className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                    className={triggerClassName ?? 'text-destructive hover:bg-destructive/10 hover:text-destructive'}
                 >
                     Delete
                 </Button>

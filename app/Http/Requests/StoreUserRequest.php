@@ -26,7 +26,7 @@ class StoreUserRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')],
-            'role' => ['required', 'string', Rule::in(['student', 'teacher', 'librarian'])],
+            'role' => ['required', 'string', Rule::in(['student', 'teacher', 'librarian', 'admin'])],
         ];
     }
 }

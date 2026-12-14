@@ -61,9 +61,10 @@ class MaterialLookupSeeder extends Seeder
             'Borrowed',
             'Reserved',
             'Damaged',
-            'Reserved',
             'Lost',
             'Reference',
+            'Archived',
+            'Unavailable',
         ]);
     }
 

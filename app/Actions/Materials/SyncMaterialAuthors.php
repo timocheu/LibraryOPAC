@@ -11,7 +11,7 @@ class SyncMaterialAuthors
     /**
      * Replace the author and editor relationships for a material.
      *
-     * @param  array<int, array{type: string, name: string}>  $authors
+     * @param  array<int, array{name: string}>  $authors
      */
     public function handle(Material $material, array $authors, ?string $editor = null): void
     {
@@ -20,9 +20,15 @@ class SyncMaterialAuthors
         $authorRoleId = $this->authorTypeId('Author');
 
         foreach ($authors as $authorData) {
-            $author = Author::firstOrCreate([
-                'name' => $authorData['name'],
-                'type' => $authorData['type'],
+            $name = trim((string) ($authorData['name'] ?? ''));
+
+            if ($name === '') {
+                continue;
+            }
+
+            $author = Author::query()->firstOrCreate([
+                'name' => $name,
+                'type' => 'Personal',
             ]);
 
             $material->authors()->attach($author->id, [
@@ -31,7 +37,7 @@ class SyncMaterialAuthors
         }
 
         if ($editor !== null && $editor !== '') {
-            $editorAuthor = Author::firstOrCreate([
+            $editorAuthor = Author::query()->firstOrCreate([
                 'name' => $editor,
                 'type' => 'Personal',
             ]);
@@ -43,10 +49,13 @@ class SyncMaterialAuthors
     }
 
     /**
-     * Resolve a seeded author role id, creating it when missing.
+     * Resolve a seeded author role id, creating it
+     * if the lookup table is missing the role.
      */
     private function authorTypeId(string $name): int
     {
-        return AuthorType::firstOrCreate(['name' => $name])->id;
+        $authorType = AuthorType::query()->firstOrCreate(['name' => $name]);
+
+        return $authorType->id;
     }
 }

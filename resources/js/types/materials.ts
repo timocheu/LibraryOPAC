@@ -14,6 +14,7 @@ export type MaterialListItem = {
 export type MaterialFilterOption = {
     id: number;
     name: string;
+    material_type_id?: number | null;
 };
 
 export type MaterialFormOption = {
@@ -35,22 +36,25 @@ export type MaterialFormData = {
     editor: string;
     edition: string;
     year_published: string;
+    publication_month: string;
     publishing_company: string;
     place_of_publication: string;
     series: string;
     subject: string;
-    source_of_fund: string;
     isbn: string;
     issn: string;
     issue_number: string;
     volume_number: string;
     summary: string;
+    notes: string;
     page_count: string;
+    dimensions: string;
     picture: File | null;
     accession_no: string;
     call_no: string;
     location_id: string;
     status_id: string;
+    source_of_fund: string;
 };
 
 export type MaterialCreateProps = {
@@ -72,6 +76,7 @@ export type MaterialEditCopy = {
     call_no: string;
     location_id: number;
     status_id: number;
+    source_of_fund: string | null;
     is_borrowable: boolean;
 };
 
@@ -85,17 +90,19 @@ export type MaterialEditData = {
     editor: string | null;
     edition: string | null;
     year_published: number | null;
+    publication_month: number | null;
     publishing_company: string | null;
     place_of_publication: string | null;
     series: string | null;
     subject: string | null;
-    source_of_fund: string | null;
     isbn: string | null;
     issn: string | null;
     issue_number: string | null;
     volume_number: string | null;
     summary: string | null;
+    notes: string | null;
     page_count: number | null;
+    dimensions: string | null;
     picture_url: string | null;
     copy: MaterialEditCopy | null;
 };
@@ -110,6 +117,7 @@ export type MaterialShowCopy = {
     call_no: string;
     location: string | null;
     status: string | null;
+    source_of_fund: string | null;
     is_borrowable: boolean;
 };
 
@@ -118,13 +126,13 @@ export type MaterialShowData = {
     title: string;
     description: string | null;
     subject: string | null;
-    source_of_fund: string | null;
     type: string | null;
     category: string | null;
     authors: MaterialEditAuthor[];
     editor: string | null;
     edition: string | null;
     year_published: number | null;
+    publication_month: number | null;
     publishing_company: string | null;
     place_of_publication: string | null;
     series: string | null;
@@ -133,7 +141,9 @@ export type MaterialShowData = {
     issue_number: string | null;
     volume_number: string | null;
     summary: string | null;
+    notes: string | null;
     page_count: number | null;
+    dimensions: string | null;
     picture_url: string | null;
     programs: string[];
     copies: MaterialShowCopy[];

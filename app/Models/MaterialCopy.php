@@ -16,11 +16,12 @@ use Illuminate\Support\Carbon;
  * @property string|null $call_no
  * @property int $location_id
  * @property int $status_id
+ * @property string|null $source_of_fund
  * @property bool $is_borrowable
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['material_id', 'accession_no', 'call_no', 'location_id', 'status_id', 'is_borrowable'])]
+#[Fillable(['material_id', 'accession_no', 'call_no', 'location_id', 'status_id', 'source_of_fund', 'is_borrowable'])]
 class MaterialCopy extends Model
 {
     /** @use HasFactory<MaterialCopyFactory> */

@@ -16,14 +16,7 @@ class MaterialLookupSeeder extends Seeder
     public function run(): void
     {
         $this->syncMaterialTypes();
-
-        $this->seedLookup('material_categories', [
-            'Fiction',
-            'Non-Fiction',
-            'Reference',
-            'Textbook',
-            'Periodical',
-        ]);
+        $this->syncMaterialCategories();
 
         $this->seedLookup('author_types', [
             'Author',
@@ -91,6 +84,54 @@ class MaterialLookupSeeder extends Seeder
 
                 DB::table('material_types')->whereIn('id', $legacyIds->all())->delete();
             }
+        }
+    }
+
+    /**
+     * Seed categories grouped by material type.
+     */
+    private function syncMaterialCategories(): void
+    {
+        $typeIds = DB::table('material_types')->pluck('id', 'name');
+
+        $groups = [
+            'Book' => ['Fiction', 'Non-Fiction', 'Reference', 'Textbook'],
+            'Periodical Reference' => ['Magazine', 'Newspapers', 'Journals'],
+            'Research' => ['Thesis', 'Capstone', 'Dissertation', 'Research Paper'],
+        ];
+
+        foreach ($groups as $typeName => $names) {
+            $typeId = $typeIds[$typeName] ?? null;
+
+            if (! $typeId) {
+                continue;
+            }
+
+            foreach ($names as $name) {
+                $existing = DB::table('material_categories')->where('name', $name)->first();
+
+                if ($existing) {
+                    DB::table('material_categories')->where('id', $existing->id)->update([
+                        'material_type_id' => $typeId,
+                        'updated_at' => now(),
+                    ]);
+
+                    continue;
+                }
+
+                DB::table('material_categories')->insert([
+                    'name' => $name,
+                    'material_type_id' => $typeId,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
+        }
+
+        // Backfill any legacy uncategorized rows to Book.
+        $bookId = $typeIds['Book'] ?? null;
+        if ($bookId) {
+            DB::table('material_categories')->whereNull('material_type_id')->update(['material_type_id' => $bookId]);
         }
     }
 

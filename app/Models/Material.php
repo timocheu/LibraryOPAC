@@ -20,15 +20,16 @@ use Illuminate\Support\Carbon;
  * @property string|null $description
  * @property string|null $edition
  * @property int|null $year_published
+ * @property int|null $publication_month
  * @property string|null $publishing_company
  * @property string|null $place_of_publication
  * @property string|null $series
  * @property string|null $notes
  * @property string|null $summary
  * @property string|null $subject
- * @property string|null $source_of_fund
  * @property string|null $isbn
  * @property int|null $page_count
+ * @property string|null $dimensions
  * @property string|null $issue_number
  * @property string|null $volume_number
  * @property string|null $source_title
@@ -37,7 +38,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['material_type_id', 'category_id', 'title', 'description', 'edition', 'year_published', 'publishing_company', 'place_of_publication', 'series', 'isbn', 'issn', 'page_count', 'issue_number', 'volume_number', 'source_title', 'subject', 'source_of_fund', 'notes', 'summary', 'file_path'])]
+#[Fillable(['material_type_id', 'category_id', 'title', 'description', 'edition', 'year_published', 'publication_month', 'publishing_company', 'place_of_publication', 'series', 'isbn', 'issn', 'page_count', 'dimensions', 'issue_number', 'volume_number', 'source_title', 'subject', 'notes', 'summary', 'file_path'])]
 #[Hidden(['file_path'])]
 class Material extends Model
 {
@@ -83,6 +84,7 @@ class Material extends Model
     {
         return [
             'year_published' => 'integer',
+            'publication_month' => 'integer',
             'page_count' => 'integer',
         ];
     }

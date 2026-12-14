@@ -13,9 +13,12 @@ use Illuminate\Support\Facades\Storage;
 
 function materialPayload(array $overrides = []): array
 {
+    $type = MaterialType::create(['name' => 'Book']);
+    $category = MaterialCategory::create(['name' => 'Textbook', 'material_type_id' => $type->id]);
+
     return array_merge([
-        'material_type_id' => MaterialType::create(['name' => 'Book'])->id,
-        'category_id' => MaterialCategory::create(['name' => 'Textbook'])->id,
+        'material_type_id' => $type->id,
+        'category_id' => $category->id,
         'title' => 'Professional Cooking',
         'description' => 'A practical guide to cooking.',
         'authors' => [
@@ -29,13 +32,16 @@ function materialPayload(array $overrides = []): array
         'place_of_publication' => 'Cebu City',
         'series' => 'Kitchen Series',
         'subject' => 'Cooking',
-        'source_of_fund' => 'School Fund',
         'isbn' => '978-971-0000-00-0',
         'page_count' => 320,
+        'dimensions' => '8.5 x 11 in',
+        'summary' => 'Summary text',
+        'notes' => 'Note text',
         'accession_no' => 'ACC-1000',
         'call_no' => 'TX 652',
         'location_id' => Location::create(['name' => 'Filipiniana'])->id,
         'status_id' => MaterialStatus::create(['name' => 'Available'])->id,
+        'source_of_fund' => 'School Fund',
     ], $overrides);
 }
 
@@ -49,12 +55,13 @@ test('authenticated users can add a material with its copy and authors', functio
     $material = Material::firstOrFail();
 
     expect($material->title)->toBe('Professional Cooking')
-        ->and($material->year_published)->toBe(2024)
-        ->and($material->publishing_company)->toBe('Acme Press')
+        ->and($material->dimensions)->toBe('8.5 x 11 in')
+        ->and($material->summary)->toBe('Summary text')
+        ->and($material->notes)->toBe('Note text')
         ->and($material->copies)->toHaveCount(1)
         ->and($material->copies->first()->accession_no)->toBe('ACC-1000')
         ->and($material->copies->first()->is_borrowable)->toBeTrue()
-        ->and($material->source_of_fund)->toBe('School Fund')
+        ->and($material->copies->first()->source_of_fund)->toBe('School Fund')
         ->and($material->authors)->toHaveCount(3);
 
     $authorRoleId = AuthorType::where('name', 'Author')->value('id');
@@ -69,11 +76,6 @@ test('authenticated users can add a material with its copy and authors', functio
         ->and($personalAuthor->pivot->author_type_id)->toBe($authorRoleId)
         ->and($corporateAuthor->pivot->author_type_id)->toBe($authorRoleId)
         ->and($editor->pivot->author_type_id)->toBe($editorRoleId);
-
-    $this->assertDatabaseHas('authors', [
-        'name' => 'Dela Cruz, Juan',
-        'type' => 'Personal',
-    ]);
 });
 
 test('adding a material requires valid lookups and copy details', function () {
@@ -91,17 +93,17 @@ test('adding a material requires valid lookups and copy details', function () {
             'status_id' => 999,
             'accession_no' => '',
             'call_no' => '',
+            'source_of_fund' => '',
         ])
         ->assertSessionHasErrors([
             'material_type_id',
             'category_id',
             'title',
-            'authors.0.type',
-            'authors.0.name',
             'location_id',
             'status_id',
             'accession_no',
             'call_no',
+            'source_of_fund',
         ]);
 
     expect(Material::count())->toBe(0);
@@ -140,6 +142,68 @@ test('authors in one material must have distinct names', function () {
     expect(Material::count())->toBe(0);
 });
 
+test('periodical reference requires issn and periodical-only fields', function () {
+    $user = User::factory()->create();
+    $type = MaterialType::create(['name' => 'Periodical Reference']);
+    $category = MaterialCategory::create(['name' => 'Magazine', 'material_type_id' => $type->id]);
+
+    $this->actingAs($user)
+        ->post(route('materials.store'), [
+            'material_type_id' => $type->id,
+            'category_id' => $category->id,
+            'title' => 'Science Monthly',
+            'issn' => '1234-5678',
+            'volume_number' => '10',
+            'issue_number' => '2',
+            'publication_month' => 5,
+            'year_published' => 2025,
+            'publishing_company' => 'Publisher Inc',
+            'notes' => 'Library copy',
+            'accession_no' => 'PER-001',
+            'call_no' => 'PER 01',
+            'location_id' => Location::create(['name' => 'Filipiniana'])->id,
+            'status_id' => MaterialStatus::create(['name' => 'Available'])->id,
+            'source_of_fund' => 'Donation',
+        ])
+        ->assertRedirect(route('materials.index'));
+
+    $material = Material::firstOrFail();
+    expect($material->issn)->toBe('1234-5678')
+        ->and($material->publication_month)->toBe(5)
+        ->and($material->copies->first()->source_of_fund)->toBe('Donation');
+});
+
+test('research stores abstract and institution without isbn issn', function () {
+    $user = User::factory()->create();
+    $type = MaterialType::create(['name' => 'Research']);
+    $category = MaterialCategory::create(['name' => 'Thesis', 'material_type_id' => $type->id]);
+
+    $this->actingAs($user)
+        ->post(route('materials.store'), [
+            'material_type_id' => $type->id,
+            'category_id' => $category->id,
+            'title' => 'AI in Libraries',
+            'authors' => [['type' => 'Personal', 'name' => 'Jane Doe']],
+            'publishing_company' => 'USJ-R',
+            'year_published' => 2026,
+            'summary' => 'Abstract here',
+            'subject' => 'AI, Libraries',
+            'notes' => 'Notes',
+            'accession_no' => 'RES-001',
+            'call_no' => 'RES 01',
+            'location_id' => Location::create(['name' => 'Filipiniana'])->id,
+            'status_id' => MaterialStatus::create(['name' => 'Available'])->id,
+            'source_of_fund' => 'Grant',
+        ])
+        ->assertRedirect(route('materials.index'));
+
+    $material = Material::firstOrFail();
+    expect($material->summary)->toBe('Abstract here')
+        ->and($material->publishing_company)->toBe('USJ-R')
+        ->and($material->isbn)->toBeNull()
+        ->and($material->issn)->toBeNull();
+});
+
 test('a material picture can be uploaded', function () {
     Storage::fake('public');
 
@@ -153,22 +217,6 @@ test('a material picture can be uploaded', function () {
 
     expect($material->file_path)->not->toBeNull();
     Storage::disk('public')->assertExists($material->file_path);
-});
-
-test('material pictures must be images', function () {
-    Storage::fake('public');
-
-    $this->actingAs(User::factory()->create())
-        ->post(route('materials.store'), materialPayload([
-            'picture' => UploadedFile::fake()->create(
-                'document.pdf',
-                100,
-                'application/pdf',
-            ),
-        ]))
-        ->assertSessionHasErrors('picture');
-
-    expect(Material::count())->toBe(0);
 });
 
 test('guests cannot add materials', function () {

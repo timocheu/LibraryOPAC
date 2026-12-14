@@ -24,9 +24,6 @@ use Inertia\Response;
 
 class MaterialController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index(Request $request): Response
     {
         $typeParam = $request->query('type');
@@ -101,9 +98,6 @@ class MaterialController extends Controller
         ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create(Request $request): Response
     {
         $typeParam = $request->query('type');
@@ -121,16 +115,13 @@ class MaterialController extends Controller
 
         return Inertia::render('materials/create', [
             'types' => MaterialType::query()->orderBy('name')->get(['id', 'name']),
-            'categories' => MaterialCategory::query()->orderBy('name')->get(['id', 'name']),
+            'categories' => MaterialCategory::query()->orderBy('name')->get(['id', 'name', 'material_type_id']),
             'locations' => Location::query()->orderBy('name')->get(['id', 'name']),
             'statuses' => MaterialStatus::query()->orderBy('name')->get(['id', 'name']),
             'selectedType' => $selectedType?->only(['id', 'name']),
         ]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(StoreMaterialRequest $request, CreateMaterial $createMaterial): RedirectResponse
     {
         $createMaterial->handle($request->validated());
@@ -143,9 +134,6 @@ class MaterialController extends Controller
         return to_route('materials.index');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Material $material): Response
     {
         $material->load([
@@ -180,13 +168,13 @@ class MaterialController extends Controller
                 'title' => $material->title,
                 'description' => $material->description,
                 'subject' => $material->subject,
-                'source_of_fund' => $material->source_of_fund,
                 'type' => $material->materialType?->name,
                 'category' => $material->category?->name,
                 'authors' => $authors,
                 'editor' => $editor,
                 'edition' => $material->edition,
                 'year_published' => $material->year_published,
+                'publication_month' => $material->publication_month,
                 'publishing_company' => $material->publishing_company,
                 'place_of_publication' => $material->place_of_publication,
                 'series' => $material->series,
@@ -195,7 +183,9 @@ class MaterialController extends Controller
                 'issue_number' => $material->issue_number,
                 'volume_number' => $material->volume_number,
                 'summary' => $material->summary,
+                'notes' => $material->notes,
                 'page_count' => $material->page_count,
+                'dimensions' => $material->dimensions,
                 'picture_url' => $material->file_path
                     ? Storage::disk('public')->url($material->file_path)
                     : null,
@@ -207,6 +197,7 @@ class MaterialController extends Controller
                         'call_no' => $copy->call_no,
                         'location' => $copy->location?->name,
                         'status' => $copy->status?->name,
+                        'source_of_fund' => $copy->source_of_fund,
                         'is_borrowable' => $copy->is_borrowable,
                     ])
                     ->values()
@@ -215,9 +206,6 @@ class MaterialController extends Controller
         ]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Material $material): Response
     {
         $material->load([
@@ -254,17 +242,19 @@ class MaterialController extends Controller
                 'editor' => $editor,
                 'edition' => $material->edition,
                 'year_published' => $material->year_published,
+                'publication_month' => $material->publication_month,
                 'publishing_company' => $material->publishing_company,
                 'place_of_publication' => $material->place_of_publication,
                 'series' => $material->series,
                 'subject' => $material->subject,
-                'source_of_fund' => $material->source_of_fund,
                 'isbn' => $material->isbn,
                 'issn' => $material->issn,
                 'issue_number' => $material->issue_number,
                 'volume_number' => $material->volume_number,
                 'summary' => $material->summary,
+                'notes' => $material->notes,
                 'page_count' => $material->page_count,
+                'dimensions' => $material->dimensions,
                 'picture_url' => $material->file_path
                     ? Storage::disk('public')->url($material->file_path)
                     : null,
@@ -274,19 +264,17 @@ class MaterialController extends Controller
                     'call_no' => $copy->call_no,
                     'location_id' => $copy->location_id,
                     'status_id' => $copy->status_id,
+                    'source_of_fund' => $copy->source_of_fund,
                     'is_borrowable' => $copy->is_borrowable,
                 ] : null,
             ],
             'types' => MaterialType::query()->orderBy('name')->get(['id', 'name']),
-            'categories' => MaterialCategory::query()->orderBy('name')->get(['id', 'name']),
+            'categories' => MaterialCategory::query()->orderBy('name')->get(['id', 'name', 'material_type_id']),
             'locations' => Location::query()->orderBy('name')->get(['id', 'name']),
             'statuses' => MaterialStatus::query()->orderBy('name')->get(['id', 'name']),
         ]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(UpdateMaterialRequest $request, Material $material, UpdateMaterial $updateMaterial): RedirectResponse
     {
         $updateMaterial->handle($material, $request->validated());
@@ -299,9 +287,6 @@ class MaterialController extends Controller
         return to_route('materials.index');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Material $material, DeleteMaterial $deleteMaterial): RedirectResponse
     {
         $deleteMaterial->handle($material);

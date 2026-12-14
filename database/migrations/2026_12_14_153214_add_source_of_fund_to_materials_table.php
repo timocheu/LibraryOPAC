@@ -8,15 +8,19 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('materials', function (Blueprint $table): void {
-            $table->string('source_of_fund')->nullable()->after('subject');
-        });
+        if (! Schema::hasColumn('material_copies', 'source_of_fund')) {
+            Schema::table('material_copies', function (Blueprint $table): void {
+                $table->string('source_of_fund')->nullable()->after('status_id');
+            });
+        }
     }
 
     public function down(): void
     {
-        Schema::table('materials', function (Blueprint $table): void {
-            $table->dropColumn('source_of_fund');
-        });
+        if (Schema::hasColumn('material_copies', 'source_of_fund')) {
+            Schema::table('material_copies', function (Blueprint $table): void {
+                $table->dropColumn('source_of_fund');
+            });
+        }
     }
 };

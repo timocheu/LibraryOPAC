@@ -32,6 +32,7 @@ class MaterialCopyFactory extends Factory
             'status_id' => fn () => MaterialStatus::firstOrCreate([
                 'name' => $status,
             ]),
+            'source_of_fund' => fake()->randomElement(['Donation', 'School Fund', 'LGU Grant']),
             'is_borrowable' => $status === 'Available',
         ];
     }

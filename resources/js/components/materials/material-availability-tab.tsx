@@ -6,51 +6,31 @@ const historyColumns = ['Borrower', 'Out', 'Due', 'Returned'];
 function CopyDetail({ label, value }: { label: string; value: string | null }) {
     return (
         <div>
-            <dt className="text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
-                {label}
-            </dt>
-            <dd className="mt-1 text-sm font-medium text-navy">
-                {value || '—'}
-            </dd>
+            <dt className="text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">{label}</dt>
+            <dd className="mt-1 text-sm font-medium text-navy">{value || '—'}</dd>
         </div>
     );
 }
 
-export function MaterialAvailabilityTab({
-    material,
-}: {
-    material: MaterialShowData;
-}) {
+export function MaterialAvailabilityTab({ material }: { material: MaterialShowData }) {
     return (
         <section className="space-y-6">
             <div className="space-y-4">
-                <h2 className="text-base font-bold text-navy">
-                    Availability and listing
-                </h2>
+                <h2 className="text-base font-bold text-navy">Availability and listing</h2>
 
                 {material.copies.length > 0 ? (
                     <div className="grid gap-3">
                         {material.copies.map((copy) => (
-                            <div
-                                key={copy.id}
-                                className="rounded-lg border border-border bg-secondary/30 p-4"
-                            >
+                            <div key={copy.id} className="rounded-lg border border-border bg-secondary/30 p-4">
                                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                                    <p className="font-mono text-xs text-muted-foreground">
-                                        Accession No. {copy.accession_no}
-                                    </p>
+                                    <p className="font-mono text-xs text-muted-foreground">Accession No. {copy.accession_no}</p>
                                     <MaterialStatusBadge status={copy.status} />
                                 </div>
 
-                                <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                                    <CopyDetail
-                                        label="Location"
-                                        value={copy.location}
-                                    />
-                                    <CopyDetail
-                                        label="Call Number"
-                                        value={copy.call_no}
-                                    />
+                                <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                                    <CopyDetail label="Location" value={copy.location} />
+                                    <CopyDetail label="Call Number" value={copy.call_no} />
+                                    <CopyDetail label="Source of fund" value={copy.source_of_fund} />
                                 </dl>
                             </div>
                         ))}
@@ -64,10 +44,7 @@ export function MaterialAvailabilityTab({
 
             <div className="border-t border-border pt-5">
                 <h2 className="text-base font-bold text-navy">
-                    Borrowing history{' '}
-                    <span className="text-sm font-medium text-muted-foreground">
-                        (0 total)
-                    </span>
+                    Borrowing history <span className="text-sm font-medium text-muted-foreground">(0 total)</span>
                 </h2>
 
                 <div className="mt-3 overflow-x-auto rounded-lg border border-border">
@@ -75,22 +52,13 @@ export function MaterialAvailabilityTab({
                         <thead className="bg-secondary/60 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
                             <tr>
                                 {historyColumns.map((column) => (
-                                    <th
-                                        key={column}
-                                        scope="col"
-                                        className="px-4 py-3"
-                                    >
-                                        {column}
-                                    </th>
+                                    <th key={column} scope="col" className="px-4 py-3">{column}</th>
                                 ))}
                             </tr>
                         </thead>
                         <tbody>
                             <tr className="border-t border-border/70">
-                                <td
-                                    colSpan={historyColumns.length}
-                                    className="px-4 py-8 text-center text-sm text-muted-foreground"
-                                >
+                                <td colSpan={historyColumns.length} className="px-4 py-8 text-center text-sm text-muted-foreground">
                                     No borrowing records yet.
                                 </td>
                             </tr>
